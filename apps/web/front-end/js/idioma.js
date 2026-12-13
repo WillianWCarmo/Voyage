@@ -2,10 +2,8 @@
 // TRADUÇÃO DE IDIOMAS - PORTUGUÊS, INGLÊS E ESPANHOL
 // =============================================
 
-// Dicionário de traduções
 const translations = {
     'pt': {
-        // Header
         'nav_parceiros': 'Parceiros',
         'nav_blog': 'Blog',
         'nav_regioes': 'Regiões',
@@ -13,62 +11,88 @@ const translations = {
         'btn_instalar': 'Instale o App',
         'btn_toggle_dark': 'Alternar modo noturno',
 
-        // Home
-        'home_tag': 'Transporte público mais inteligente',
-        'home_titulo_1': 'Seu caminho. Sua cidade.',
-        'home_titulo_2': 'Na palma da sua mão.',
-        'home_desc': 'Com o Voyage, você consulta linhas e paradas, gerencia sua carteira de transporte e acompanha as informações disponíveis pelo celular.',
-        'home_tag_2': 'Chegada na hora certa',
-        'home_titulo_3': 'Informações da frota',
-        'home_titulo_4': 'e das linhas.',
-        'home_desc_2': 'Consulte linhas, paradas e estimativas de chegada. As posições exibidas nesta versão são simuladas e não representam GPS ao vivo.',
-        'home_tag_3': 'SEM FILAS, SEM PAPEL',
-        'home_titulo_5': 'Recarregue seu saldo',
-        'home_titulo_6': 'pelo celular.',
-        'home_desc_3': 'Gerencie sua carteira de transporte digital, consulte seu histórico e experimente o fluxo demonstrativo de recarga.',
-        'home_btn_1': 'Conheça o aplicativo',
-        'home_btn_2': 'Descubra Recursos',
+        // Scroll Story
+        'tab_nearby': 'Ver trânsito próximo',
+        'tab_realtime': 'Dados em tempo real',
+        'tab_plan': 'Planejar viagem',
+        'tab_go': 'IR',
+        
+        'card1_tag_1': '01 • Tempo Real',
+        'card1_title_1': 'Todos os ônibus,<br>sem complicação',
+        'card1_desc_1': 'Veja todas as opções de transporte próximas assim que abrir o app. Sem precisar buscar, mostramos os ônibus locais e muito mais.',
+        'card1_point_1': 'Previsão exata',
+        'card1_point_2': 'Mapa interativo',
 
-        // Regiões
+        'card1_tag_2': '01 • Precisão',
+        'card1_title_2': 'Os melhores dados,<br>ponto final.',
+        'card1_desc_2': 'Com fontes de dados precisas, acompanhe seu ônibus se aproximando do ponto em tempo real. Esqueça os horários desatualizados.',
+        'card1_point_3': 'Tempo exato de chegada',
+        'card1_point_4': 'Atualização ao vivo',
+
+        'card1_tag_3': '01 • Navegação',
+        'card1_title_3': 'Deixe o GO<br>te guiar',
+        'card1_desc_3': 'Navegação passo a passo mantém seu trajeto em dia. Avisamos quando sair, quando chegar perto e quando descer.',
+        'card1_point_5': 'Alertas de embarque',
+        'card1_point_6': 'Aviso de destino',
+
+        'map_search': 'Onde você vai?',
+        'map_home': '32 min',
+        
+        'card2_tag': '02 • Carteira Digital',
+        'card2_title': 'Recarregue sem fila e sem papel',
+        'card2_desc': 'Esqueça as notas de papel e os guichês. Saldo, histórico e recarga direto no app.',
+        'card2_point_1': 'Pague pelo celular',
+        'card2_point_2': 'Controle de saldo',
+        'wallet_title': 'Voyage Carteira',
+        'wallet_balance': 'Saldo disponível',
+        'wallet_btn_topup': 'Recarregar',
+        'wallet_btn_history': 'Histórico',
+        'wallet_ticket_valid': 'Válido por 2h',
+
+        'card3_tag': '03 • A sua cidade',
+        'card3_title': 'Feito para a sua rotina',
+        'card3_desc': 'Voyage nasceu para aproximar tecnologia e transporte público em cidades como Matão e Taquaritinga.',
+        'card3_point_1': 'Regiões atendidas',
+        'card3_point_2': 'Informação clara',
+        'city_next_bus': 'Próximo ônibus',
+        'city_next_bus_time': '3 min',
+        'city_stop_sign': 'PONTO · CENTRO',
+
+        'card4_tag': '04 • Inclusão',
+        'card4_title': 'Mobilidade para todos',
+        'card4_desc': 'Acreditamos que a tecnologia deve incluir. Recursos de acessibilidade para autonomia de todos.',
+        'card4_point_1': 'Filtros e alto contraste',
+        'card4_point_2': 'Suporte a Libras',
+        'card4_btn': 'Conhecer o app',
+
+        // Parceiros (home)
+        'partners_badge': 'Novo: Toque em IR. Obtenha um link. Compartilhe sua viagem!',
+        'partners_title_1': 'Orgulhoso de trabalhar em conjunto com',
+        'partners_title_2': '220+ parceiros de agências',
+        'partners_subtitle': 'De pequenas cidades a grandes cidades, o Voyage é o aplicativo que ajuda os passageiros a se apaixonarem por sua agência de transporte público — com melhor design, dados e recursos.',
+        'partner_1_title': 'Personalizado para sua cidade',
+        'partner_1_desc': 'Adaptamos o aplicativo para atender as necessidades dos seus passageiros. Corrigimos problemas de dados hiperlocais, adicionamos sua marca, permitimos que os passageiros comprem tarifas e oferecemos suporte aos seus sistemas sob demanda e de compartilhamento de bicicletas.',
+        'partner_2_title': 'Transmitimos para mais passageiros',
+        'partner_2_desc': 'Milhares de passageiros em sua cidade dependem do Voyage para descobrir desvios, mudanças na rede e problemas de serviço. Implante a mensagem certa para as pessoas certas, com pouco esforço.',
+        'partner_3_title': 'Melhor feedback,<br>melhor serviço',
+        'partner_3_desc': 'Medimos a satisfação em diferentes linhas, paradas, viagens e em toda a sua rede. Use nossas ferramentas de feedback do passageiro para investigar a limpeza das paradas, a segurança e as ultrapassagens quando os ônibus ficarem cheios.',
+
+        // Outras seções
         'regioes_tag': 'Nossas rotas',
         'regioes_titulo_1': 'Conectando cidades.',
         'regioes_titulo_2': 'Transformando',
         'regioes_desc': 'O Voyage está presente nas principais cidades da região, levando mobilidade inteligente e tecnologia para o seu dia a dia.',
         'regioes_btn': 'Ver Regiões',
-
-        // Visão
         'visao_tag': 'Nossa Visão',
         'visao_titulo': 'Mobilidade inteligente<br>para todos.',
         'visao_desc_1': 'Transformar a forma como as pessoas se movimentam pela cidade, tornando o transporte público mais inteligente, acessível e conectado.',
         'visao_desc_2': 'Queremos que cada pessoa tenha mais controle sobre sua jornada, sabendo onde está seu ônibus, quanto possui em sua carteira e podendo gerenciar suas viagens de forma simples, diretamente pelo celular.',
         'visao_desc_3': 'O Voyage busca aproximar tecnologia e mobilidade para construir cidades onde se deslocar seja mais fácil, rápido e tranquilo.',
-
-        // Blog (Página Blog)
         'blog_tag': 'Voyage News',
         'blog_titulo': 'A informação move mais<br>que as estradas.',
         'blog_desc': 'No blog da Voyage, compartilhamos ideias, tendências e histórias sobre mobilidade urbana, tecnologia e o futuro das cidades. Porque entender o mundo ao nosso redor é o primeiro passo para transformá-lo.',
         'blog_btn': 'Acessar o Blog',
-        'blog_hero_tag': 'Voyage News',
-        'blog_hero_titulo': 'As últimas novidades<br>do Voyage',
-        'blog_hero_desc': 'Fique por dentro de tudo o que está acontecendo com o Voyage, nossas expansões, novidades do aplicativo e muito mais.',
-        'blog_tag_1': 'Expansão',
-        'blog_titulo_1': 'Voyage chegou em Matão',
-        'blog_desc_1': 'A cidade de Matão agora faz parte da nossa rota! Consulte as informações de linhas e paradas e gerencie sua carteira pelo celular.',
-        'blog_tag_2': 'Expansão',
-        'blog_titulo_2': 'Voyage chegou em Taquaritinga',
-        'blog_desc_2': 'Taquaritinga também foi contemplada! Agora você pode desfrutar de uma mobilidade mais inteligente e conectada.',
-        'blog_tag_3': 'Tutorial',
-        'blog_titulo_3': 'Como Usar O Voyage',
-        'blog_desc_3': 'Aprenda passo a passo como acompanhar seu ônibus, gerenciar sua carteira e recarregar seu saldo pelo aplicativo.',
-        'blog_tag_4': 'Lançamento',
-        'blog_titulo_4': 'Está liberado agora a Primeira versão do Aplicativo do Voyage, Vá testar!',
-        'blog_desc_4': 'Nosso aplicativo já está disponível para download! Teste agora e tenha acesso a todas as funcionalidades do Voyage.',
-        'blog_tag_5': 'Parceiro',
-        'blog_titulo_5': 'Abre AGORA AS INSCRIÇÕES DO VESTIBULAR DO NOSSO PARCEIRO FATEC TAQUARITINGA, CORRA E SE INSCREVA!',
-        'blog_desc_5': 'A Fatec Taquaritinga, nossa parceira, está com inscrições abertas para o vestibular. Não perca a oportunidade de ingressar em uma das melhores instituições da região!',
-        'blog_btn_card': 'Ler mais',
-
-        // Footer
+        
         'footer_bemvindo': 'Bem-vindo',
         'footer_sobre': 'Sobre Nós',
         'footer_contato': 'Contato',
@@ -77,63 +101,7 @@ const translations = {
         'footer_equipe': 'Equipe',
         'footer_privacidade': 'Privacidade',
         'footer_termos': 'Termos de Uso',
-        'footer_credit': 'Imagem por',
-
-        // ===== PÁGINA PARCEIROS =====
-        'parceiros_titulo': 'Como podemos trabalhar juntos?',
-        'parceiros_subtitulo': 'Acreditamos que parcerias são essenciais para transformar a mobilidade urbana. Veja as formas de colaborar com o Voyage:',
-        'parceiros_guia': 'Guia',
-        'parceiros_guia_desc': 'Aja como um guia para a comunidade, mostrando como o Voyage funciona e ajudando a orientar novos usuários.',
-        'parceiros_informar': 'Informar',
-        'parceiros_informar_desc': 'Divulgue o Voyage para sua rede de contatos, seja em empresas, escolas ou grupos de moradores da sua região.',
-        'parceiros_ouvir': 'Ouvir',
-        'parceiros_ouvir_desc': 'Ajude-nos a entender as necessidades da população, ouvindo sugestões e feedbacks para melhorar cada vez mais o serviço.',
-        'parceiros_nossos': 'Nossos Parceiros',
-        'parceiros_nossos_desc': 'Empresas e instituições que já estão conosco',
-        'parceiros_vazio': 'Nenhum parceiro ainda',
-        'parceiros_vazio_desc': 'Estamos em fase de expansão e buscando empresas e instituições que compartilhem da nossa missão. Seja você o primeiro!',
-        'parceiros_btn': 'Quero ser parceiro',
-        'parceiros_contato_titulo': 'Fale com a gente',
-        'parceiros_contato_desc': 'Se você tem interesse em se tornar um parceiro ou precisa de mais informações, entre em contato pelos canais abaixo:',
-        'parceiros_telefone': 'Telefone',
-
-        // ===== PÁGINA REGIÕES =====
-        'regioes_hero_titulo': 'Procure se o Voyage<br>está na sua Cidade',
-        'regioes_hero_desc': 'Estamos expandindo nossa operação para levar mobilidade inteligente a cada vez mais pessoas. Confira as regiões onde o app já está disponível.',
-        'cidades_titulo': 'Estado de São Paulo',
-        'cidades_subtitulo': 'Cidades onde o Voyage já está operando',
-        'cidades_placeholder': 'Pesquisar cidade...',
-        'cidade_operacao': 'Em operação',
-
-        // ===== PÁGINA SOBRE NÓS =====
-        'sobre_tag': 'Quem Somos',
-        'sobre_titulo': 'O Voyage é um projeto da <br><strong>Fatec Taquaritinga</strong>',
-        'sobre_desc_1': 'Desenvolvido por alunos do curso de Análise e Desenvolvimento de Sistemas, o Voyage nasceu com o propósito de unir tecnologia e mobilidade urbana. Nosso objetivo é transformar a experiência do transporte público, oferecendo uma solução inteligente, acessível e conectada para todos.',
-        'sobre_desc_2': 'Este projeto é fruto de muito estudo, dedicação e trabalho em equipe, refletindo o espírito inovador da Fatec Taquaritinga.',
         
-        'equipe_tag': 'Nossa Equipe',
-        'equipe_titulo': 'Quem fez o Voyage acontecer',
-        'equipe_subtitulo': 'Conheça os alunos que desenvolveram este projeto.',
-        'equipe_role_1': 'Desenvolvedor Front-end',
-        'equipe_desc_1': 'Responsável pela interface, design responsivo e experiência do usuário.',
-        'equipe_role_2': 'Desenvolvedor Back-end',
-        'equipe_desc_2': 'Responsável pela lógica de programação, banco de dados e integrações.',
-        'equipe_role_3': 'Designer e UX',
-        'equipe_desc_3': 'Responsável pela identidade visual, protótipos e usabilidade do aplicativo.',
-        'equipe_role_4': 'Gestor de Projeto',
-        'equipe_desc_4': 'Responsável pelo planejamento, organização de tarefas e documentação.',
-        
-        'privacidade_tag': 'Segurança',
-        'privacidade_titulo': 'Política de Privacidade',
-        'privacidade_desc': 'Saiba como coletamos, usamos e protegemos seus dados pessoais. Nossa política de privacidade está disponível para download em PDF.',
-        'privacidade_btn': 'Baixar PDF',
-        
-        'termos_tag': 'Direitos e Deveres',
-        'termos_titulo': 'Termos de Uso',
-        'termos_desc': 'Leia atentamente os termos e condições para usar o aplicativo Voyage. Seus direitos e responsabilidades estão detalhados no documento abaixo.',
-        'termos_btn': 'Baixar PDF',
-
-        // ===== ACESSIBILIDADE =====
         'acessibilidade_titulo': 'Acessibilidade',
         'acessibilidade_filtros': 'Filtros de Daltonismo',
         'acessibilidade_padrao': 'Modo Padrão',
@@ -142,38 +110,73 @@ const translations = {
         'acessibilidade_tritanopia': 'Tritanopia',
         'acessibilidade_acromatopsia': 'Acromatopsia',
 
-                // ===== PÁGINA LOGIN =====
-        'login_titulo': 'ÁREA ADM',
-        'login_subtitulo': 'Acesso restrito à equipe administrativa',
-        'login_email_placeholder': 'Digite seu e-mail',
-        'login_senha_placeholder': 'Digite sua senha',
-        'login_lembrar': 'Lembrar de mim',
-        'login_esqueceu': 'Recuperação não configurada',
-        'login_btn_entrar': 'ENTRAR',
-        'login_sem_conta': 'Não tem conta ADM?',
-        'login_registrar_link': 'Cadastro administrativo indisponível',
-        'login_registro_titulo': 'NOVO ADM',
-        'login_registro_subtitulo': 'Crie sua conta administrativa',
-        'login_reg_nome': 'Digite seu nome completo',
-        'login_reg_email': 'Digite seu e-mail',
-        'login_reg_codigo': 'Código de acesso ADM',
-        'login_reg_senha': 'Digite sua senha',
-        'login_reg_confirma': 'Confirme sua senha',
-        'login_reg_termos': 'Aceito os termos',
-        'login_btn_registrar': 'REGISTRAR',
-        'login_ja_conta': 'Já tem conta?',
-        'login_fazer_login_link': 'Clique aqui para fazer login',
-        'login_painel_titulo': 'Bem-vindo à<br>Área ADM',
-        'login_painel_desc': 'Gerencie o sistema Voyage de forma simples, segura e centralizada. Este painel é exclusivo para a equipe administrativa.',
-        'login_painel_info1': 'Acesso seguro e criptografado',
-        'login_painel_info2': 'Equipe Voyage',
-        'login_painel_info3': 'Suporte 24/7',
-        'login_voltar': 'Voltar'
+        // ===== PÁGINA APP =====
+        'app_badge': 'Aplicativo oficial',
+        'app_titulo': 'Leve o Voyage<br>no seu bolso',
+        'app_desc': 'Consulte linhas e paradas, gerencie sua carteira de transporte e acompanhe as informações disponíveis no aplicativo. Mobilidade inteligente na palma da mão.',
+        'app_feat_1': 'Informações de linhas e paradas',
+        'app_feat_2': 'Carteira digital e recarga demonstrativa',
+        'app_feat_3': 'Estimativas de chegada simuladas',
+        'app_feat_4': 'Simples, rápido e seguro',
+        'app_playstore_avail': 'Disponível no',
+        'app_playstore_name': 'Google Play',
+        'app_qr_hint': 'Ou escaneie o QR Code ao lado',
+        'app_qr_caption': 'Escaneie para baixar',
 
+        // ===== PÁGINA PARCEIROS =====
+        'parceiros_hero_tag': 'Seja um parceiro Voyage',
+        'parceiros_hero_titulo': 'Parceiros que movem a cidade com a gente',
+        'parceiros_hero_subtitulo': 'O Voyage conecta tecnologia e transporte público. Quem faz parceria conosco ganha visibilidade, impacto local e um canal direto com quem usa o transporte todo dia.',
+        'parceiros_hero_cta': 'Quero ser parceiro',
+
+        'parceiros_vantagens_titulo': 'Por que ser parceiro do Voyage?',
+        'parceiros_vantagens_subtitulo': 'Uma parceria com propósito, feita para conectar sua marca ao dia a dia de quem usa o transporte público.',
+        'parceiros_vant_1_titulo': 'Visibilidade local',
+        'parceiros_vant_1_desc': 'Sua marca presente no site e no app do Voyage, vista diariamente por quem circula pela cidade.',
+        'parceiros_vant_2_titulo': 'Público real',
+        'parceiros_vant_2_desc': 'Estudantes, trabalhadores e passageiros do transporte público — um público diverso e engajado.',
+        'parceiros_vant_3_titulo': 'Imagem de inovação',
+        'parceiros_vant_3_desc': 'Associe sua marca a uma solução de mobilidade urbana moderna, digital e com propósito.',
+        'parceiros_vant_4_titulo': 'Canal com a comunidade',
+        'parceiros_vant_4_desc': 'Comunicação direta com quem usa o transporte todos os dias, gerando relacionamento real.',
+        'parceiros_vant_5_titulo': 'Baixa fricção no início',
+        'parceiros_vant_5_desc': 'Comece com uma parceria leve, sem burocracia, e cresça conforme os resultados aparecerem.',
+        'parceiros_vant_6_titulo': 'Impacto social',
+        'parceiros_vant_6_desc': 'Contribua para melhorar a mobilidade urbana da sua região e para uma cidade mais acessível.',
+
+        'parceiros_passos_titulo': 'Como a parceria funciona',
+        'parceiros_passos_subtitulo': 'Um processo simples e direto, do primeiro contato à ativação.',
+        'parceiros_passo_1_titulo': 'Conversamos',
+        'parceiros_passo_1_desc': 'Entendemos seu objetivo e o que faz sentido para o seu público.',
+        'parceiros_passo_2_titulo': 'Definimos o formato',
+        'parceiros_passo_2_desc': 'Institucional, comercial ou de divulgação — escolhemos juntos o melhor modelo.',
+        'parceiros_passo_3_titulo': 'Ativamos a parceria',
+        'parceiros_passo_3_desc': 'Colocamos sua marca no site, no app e nos materiais de comunicação.',
+        'parceiros_passo_4_titulo': 'Acompanhamos juntos',
+        'parceiros_passo_4_desc': 'Ajustamos a parceria conforme a cidade e o público evoluem.',
+
+        'parceiros_tipos_titulo': 'Tipos de parceria',
+        'parceiros_tipos_subtitulo': 'Escolha o formato que melhor se encaixa no seu perfil.',
+        'parceiros_tipo_1_titulo': 'Institucional',
+        'parceiros_tipo_1_desc': 'Fatec, prefeitura, associações e instituições de ensino — apoio, validação e conexão com a comunidade.',
+        'parceiros_tipo_2_titulo': 'Comercial',
+        'parceiros_tipo_2_desc': 'Comércio e serviços locais que querem aparecer para quem circula pela cidade todos os dias.',
+        'parceiros_tipo_3_titulo': 'Divulgação',
+        'parceiros_tipo_3_desc': 'Escolas, empresas e apoiadores locais que ajudam a espalhar o Voyage na sua região.',
+
+        'parceiros_cta_titulo': 'Vamos construir juntos?',
+        'parceiros_cta_desc': 'Fale com a equipe Voyage e descubra como sua empresa, instituição ou comércio pode fazer parte dessa transformação.',
+        'parceiros_cta_email': 'Enviar e-mail',
+
+        'parceiros_nossos': 'Nossos Parceiros',
+        'parceiros_nossos_desc': 'Empresas e instituições que já estão conosco',
+        'parceiros_telefone': 'Telefone',
+
+        'min': 'minuto',
+        'mins': 'minutos'
     },
 
     'en': {
-        // Header
         'nav_parceiros': 'Partners',
         'nav_blog': 'Blog',
         'nav_regioes': 'Regions',
@@ -181,62 +184,88 @@ const translations = {
         'btn_instalar': 'Install the App',
         'btn_toggle_dark': 'Toggle dark mode',
 
-        // Home
-        'home_tag': 'Smarter public transport',
-        'home_titulo_1': 'Your path. Your city.',
-        'home_titulo_2': 'In the palm of your hand.',
-        'home_desc': 'With Voyage, you can consult routes and stops, manage your transport wallet and view available mobility information from your phone.',
-        'home_tag_2': 'On-time arrival',
-        'home_titulo_3': 'Fleet information',
-        'home_titulo_4': 'and routes.',
-        'home_desc_2': 'Consult routes, stops and estimated arrival times. Positions shown in this version are simulated and do not represent live GPS.',
-        'home_tag_3': 'NO LINES, NO PAPER',
-        'home_titulo_5': 'Top up your balance',
-        'home_titulo_6': 'on your phone.',
-        'home_desc_3': 'Manage your digital transport wallet, review your trip history and try the demonstration top-up flow.',
-        'home_btn_1': 'Meet the app',
-        'home_btn_2': 'Discover Features',
+        // Scroll Story
+        'tab_nearby': 'See nearby transit',
+        'tab_realtime': 'Real-time data',
+        'tab_plan': 'Plan a trip',
+        'tab_go': 'GO',
+        
+        'card1_tag_1': '01 • Real-time',
+        'card1_title_1': 'All the buses,<br>no fusses',
+        'card1_desc_1': 'See all nearby transportation options as soon as you open the app — no taps or searches required. We\'ll show local buses, and more.',
+        'card1_point_1': 'Exact prediction',
+        'card1_point_2': 'Interactive map',
 
-        // Regiões
+        'card1_tag_2': '01 • Precision',
+        'card1_title_2': 'The best data,<br>period.',
+        'card1_desc_2': 'Thanks to the best data sources on Earth, you can watch your bus approaching your stop in real-time. No more relying on outdated schedules.',
+        'card1_point_3': 'Exact arrival time',
+        'card1_point_4': 'Live updates',
+
+        'card1_tag_3': '01 • Navigation',
+        'card1_title_3': 'Let GO take<br>your hand',
+        'card1_desc_3': 'Our step-by-step navigation keeps your commute on track. We\'ll tell you when to leave, when your destination is approaching, and when to hop off.',
+        'card1_point_5': 'Boarding alerts',
+        'card1_point_6': 'Destination alert',
+
+        'map_search': 'Where to?',
+        'map_home': '32 min',
+        
+        'card2_tag': '02 • Digital Wallet',
+        'card2_title': 'Top up without queues or paper',
+        'card2_desc': 'Forget paper notes and ticket booths. Balance, history and top-up directly in the app.',
+        'card2_point_1': 'Pay by phone',
+        'card2_point_2': 'Balance control',
+        'wallet_title': 'Voyage Wallet',
+        'wallet_balance': 'Available balance',
+        'wallet_btn_topup': 'Top up',
+        'wallet_btn_history': 'History',
+        'wallet_ticket_valid': 'Valid for 2h',
+
+        'card3_tag': '03 • Your city',
+        'card3_title': 'Made for your routine',
+        'card3_desc': 'Voyage was born to bring technology and public transport closer together in cities like Matão and Taquaritinga.',
+        'card3_point_1': 'Regions served',
+        'card3_point_2': 'Clear information',
+        'city_next_bus': 'Next bus',
+        'city_next_bus_time': '3 min',
+        'city_stop_sign': 'STOP · DOWNTOWN',
+
+        'card4_tag': '04 • Inclusion',
+        'card4_title': 'Mobility for everyone',
+        'card4_desc': 'We believe technology should include. Accessibility features for everyone\'s autonomy.',
+        'card4_point_1': 'Filters and high contrast',
+        'card4_point_2': 'Sign Language Support',
+        'card4_btn': 'Discover the app',
+
+        // Partners (home)
+        'partners_badge': 'New: Tap GO. Get a link. Share your trip!',
+        'partners_title_1': 'Proud to work together with',
+        'partners_title_2': '220+ agency partners',
+        'partners_subtitle': 'From small towns to big cities, Voyage is the app that helps riders fall in love with their transit agency — with better design, data, and features.',
+        'partner_1_title': 'Customized for your city',
+        'partner_1_desc': 'We adapt the app to meet the needs of your riders. We fix hyperlocal data issues, add your brand, allow riders to purchase fares, and offer support for your on-demand and bike-share systems.',
+        'partner_2_title': 'We broadcast to more riders',
+        'partner_2_desc': 'Thousands of riders in your city depend on Voyage to discover detours, network changes, and service issues. Deploy the right message to the right people, with little effort.',
+        'partner_3_title': 'Better feedback,<br>better service',
+        'partner_3_desc': 'We measure satisfaction across different lines, stops, trips, and across your entire network. Use our rider feedback tools to investigate stop cleanliness, safety, and pass-ups when buses get full.',
+
+        // Other sections
         'regioes_tag': 'Our routes',
         'regioes_titulo_1': 'Connecting cities.',
         'regioes_titulo_2': 'Transforming',
         'regioes_desc': 'Voyage is present in the main cities of the region, bringing smart mobility and technology to your daily life.',
         'regioes_btn': 'View Regions',
-
-        // Visão
         'visao_tag': 'Our Vision',
         'visao_titulo': 'Smart mobility<br>for everyone.',
         'visao_desc_1': 'Transform the way people move around the city, making public transport smarter, more accessible and connected.',
         'visao_desc_2': 'We want each person to have more control over their journey, knowing where their bus is, how much is in their wallet and being able to manage their trips simply, directly from their phone.',
         'visao_desc_3': 'Voyage seeks to bring technology and mobility closer together to build cities where getting around is easier, faster and calmer.',
-
-        // Blog (Página Blog)
         'blog_tag': 'Voyage News',
         'blog_titulo': 'Information moves more<br>than roads.',
         'blog_desc': 'On the Voyage blog, we share ideas, trends and stories about urban mobility, technology and the future of cities. Because understanding the world around us is the first step to transforming it.',
         'blog_btn': 'Access the Blog',
-        'blog_hero_tag': 'Voyage News',
-        'blog_hero_titulo': 'The latest news<br>from Voyage',
-        'blog_hero_desc': 'Stay up to date with everything that is happening with Voyage, our expansions, app news and much more.',
-        'blog_tag_1': 'Expansion',
-        'blog_titulo_1': 'Voyage arrived in Matão',
-        'blog_desc_1': 'The city of Matão is now part of our route! Consult route and stop information and manage your transport wallet from your phone.',
-        'blog_tag_2': 'Expansion',
-        'blog_titulo_2': 'Voyage arrived in Taquaritinga',
-        'blog_desc_2': 'Taquaritinga was also included! Now you can enjoy smarter and more connected mobility.',
-        'blog_tag_3': 'Tutorial',
-        'blog_titulo_3': 'How to Use Voyage',
-        'blog_desc_3': 'Learn step by step how to track your bus, manage your wallet and top up your balance through the app.',
-        'blog_tag_4': 'Launch',
-        'blog_titulo_4': 'The first version of the Voyage App is now released, go test it!',
-        'blog_desc_4': 'Our app is now available for download! Test it now and get access to all Voyage features.',
-        'blog_tag_5': 'Partner',
-        'blog_titulo_5': 'APPLICATIONS FOR THE VESTIBULAR OF OUR PARTNER FATEC TAQUARITINGA ARE NOW OPEN, HURRY AND APPLY!',
-        'blog_desc_5': 'Fatec Taquaritinga, our partner, has open applications for the vestibular. Don\'t miss the opportunity to join one of the best institutions in the region!',
-        'blog_btn_card': 'Read more',
-
-        // Footer
+        
         'footer_bemvindo': 'Welcome',
         'footer_sobre': 'About Us',
         'footer_contato': 'Contact',
@@ -245,63 +274,7 @@ const translations = {
         'footer_equipe': 'Team',
         'footer_privacidade': 'Privacy',
         'footer_termos': 'Terms of Use',
-        'footer_credit': 'Image by',
-
-        // ===== PÁGINA PARCEIROS =====
-        'parceiros_titulo': 'How can we work together?',
-        'parceiros_subtitulo': 'We believe partnerships are essential to transform urban mobility. See the ways to collaborate with Voyage:',
-        'parceiros_guia': 'Guide',
-        'parceiros_guia_desc': 'Act as a guide for the community, showing how Voyage works and helping to guide new users.',
-        'parceiros_informar': 'Inform',
-        'parceiros_informar_desc': 'Promote Voyage to your network, whether in companies, schools or community groups in your region.',
-        'parceiros_ouvir': 'Listen',
-        'parceiros_ouvir_desc': 'Help us understand the needs of the population, listening to suggestions and feedback to improve the service.',
-        'parceiros_nossos': 'Our Partners',
-        'parceiros_nossos_desc': 'Companies and institutions that are already with us',
-        'parceiros_vazio': 'No partners yet',
-        'parceiros_vazio_desc': 'We are in an expansion phase and looking for companies and institutions that share our mission. Be the first!',
-        'parceiros_btn': 'I want to be a partner',
-        'parceiros_contato_titulo': 'Talk to us',
-        'parceiros_contato_desc': 'If you are interested in becoming a partner or need more information, contact us through the channels below:',
-        'parceiros_telefone': 'Phone',
-
-        // ===== PÁGINA REGIÕES =====
-        'regioes_hero_titulo': 'Find out if Voyage<br>is in your City',
-        'regioes_hero_desc': 'We are expanding our operations to bring smart mobility to more and more people. Check out the regions where the app is already available.',
-        'cidades_titulo': 'State of São Paulo',
-        'cidades_subtitulo': 'Cities where Voyage is already operating',
-        'cidades_placeholder': 'Search city...',
-        'cidade_operacao': 'In operation',
-
-        // ===== PÁGINA SOBRE NÓS =====
-        'sobre_tag': 'Who We Are',
-        'sobre_titulo': 'Voyage is a project from <br><strong>Fatec Taquaritinga</strong>',
-        'sobre_desc_1': 'Developed by students of the Systems Analysis and Development course, Voyage was born with the purpose of uniting technology and urban mobility. Our goal is to transform the public transport experience, offering an intelligent, accessible and connected solution for everyone.',
-        'sobre_desc_2': 'This project is the result of much study, dedication and teamwork, reflecting the innovative spirit of Fatec Taquaritinga.',
         
-        'equipe_tag': 'Our Team',
-        'equipe_titulo': 'Who made Voyage happen',
-        'equipe_subtitulo': 'Meet the students who developed this project.',
-        'equipe_role_1': 'Front-end Developer',
-        'equipe_desc_1': 'Responsible for the interface, responsive design and user experience.',
-        'equipe_role_2': 'Back-end Developer',
-        'equipe_desc_2': 'Responsible for programming logic, database and integrations.',
-        'equipe_role_3': 'Designer and UX',
-        'equipe_desc_3': 'Responsible for visual identity, prototypes and app usability.',
-        'equipe_role_4': 'Project Manager',
-        'equipe_desc_4': 'Responsible for planning, task organization and documentation.',
-        
-        'privacidade_tag': 'Security',
-        'privacidade_titulo': 'Privacy Policy',
-        'privacidade_desc': 'Learn how we collect, use and protect your personal data. Our privacy policy is available for download in PDF.',
-        'privacidade_btn': 'Download PDF',
-        
-        'termos_tag': 'Rights and Duties',
-        'termos_titulo': 'Terms of Use',
-        'termos_desc': 'Read carefully the terms and conditions to use the Voyage app. Your rights and responsibilities are detailed in the document below.',
-        'termos_btn': 'Download PDF',
-
-        // ===== ACESSIBILIDADE =====
         'acessibilidade_titulo': 'Accessibility',
         'acessibilidade_filtros': 'Color Blindness Filters',
         'acessibilidade_padrao': 'Standard Mode',
@@ -310,38 +283,73 @@ const translations = {
         'acessibilidade_tritanopia': 'Tritanopia',
         'acessibilidade_acromatopsia': 'Achromatopsia',
 
-                // ===== LOGIN PAGE =====
-        'login_titulo': 'ADMIN AREA',
-        'login_subtitulo': 'Restricted access to the administrative team',
-        'login_email_placeholder': 'Enter your email',
-        'login_senha_placeholder': 'Enter your password',
-        'login_lembrar': 'Remember me',
-        'login_esqueceu': 'Password recovery not configured',
-        'login_btn_entrar': 'LOGIN',
-        'login_sem_conta': 'Don\'t have an ADMIN account?',
-        'login_registrar_link': 'Admin registration unavailable',
-        'login_registro_titulo': 'NEW ADMIN',
-        'login_registro_subtitulo': 'Create your administrative account',
-        'login_reg_nome': 'Enter your full name',
-        'login_reg_email': 'Enter your email',
-        'login_reg_codigo': 'ADMIN access code',
-        'login_reg_senha': 'Enter your password',
-        'login_reg_confirma': 'Confirm your password',
-        'login_reg_termos': 'I accept the terms',
-        'login_btn_registrar': 'REGISTER',
-        'login_ja_conta': 'Already have an account?',
-        'login_fazer_login_link': 'Click here to log in',
-        'login_painel_titulo': 'Welcome to<br>ADMIN Area',
-        'login_painel_desc': 'Manage the Voyage system in a simple, secure and centralized way. This panel is exclusive to the administrative team.',
-        'login_painel_info1': 'Secure and encrypted access',
-        'login_painel_info2': 'Voyage Team',
-        'login_painel_info3': '24/7 Support',
-        'login_voltar': 'Back'
+        // ===== APP PAGE =====
+        'app_badge': 'Official app',
+        'app_titulo': 'Take Voyage<br>in your pocket',
+        'app_desc': 'Check routes and stops, manage your transit wallet and follow the information available in the app. Smart mobility in the palm of your hand.',
+        'app_feat_1': 'Routes and stops information',
+        'app_feat_2': 'Digital wallet and demo top-up',
+        'app_feat_3': 'Simulated arrival estimates',
+        'app_feat_4': 'Simple, fast and secure',
+        'app_playstore_avail': 'Available on',
+        'app_playstore_name': 'Google Play',
+        'app_qr_hint': 'Or scan the QR Code beside',
+        'app_qr_caption': 'Scan to download',
 
+        // ===== PARTNERS PAGE =====
+        'parceiros_hero_tag': 'Become a Voyage partner',
+        'parceiros_hero_titulo': 'Partners that move the city with us',
+        'parceiros_hero_subtitulo': 'Voyage connects technology and public transport. Those who partner with us gain visibility, local impact and a direct channel to the people who use transit every day.',
+        'parceiros_hero_cta': 'I want to partner',
+
+        'parceiros_vantagens_titulo': 'Why become a Voyage partner?',
+        'parceiros_vantagens_subtitulo': 'A partnership with purpose, made to connect your brand to the daily lives of public transport users.',
+        'parceiros_vant_1_titulo': 'Local visibility',
+        'parceiros_vant_1_desc': 'Your brand present on the Voyage website and app, seen daily by people moving around the city.',
+        'parceiros_vant_2_titulo': 'Real audience',
+        'parceiros_vant_2_desc': 'Students, workers and public transport passengers — a diverse and engaged audience.',
+        'parceiros_vant_3_titulo': 'Innovation image',
+        'parceiros_vant_3_desc': 'Associate your brand with a modern, digital and purpose-driven urban mobility solution.',
+        'parceiros_vant_4_titulo': 'Community channel',
+        'parceiros_vant_4_desc': 'Direct communication with people who use transit every day, building real relationships.',
+        'parceiros_vant_5_titulo': 'Low friction to start',
+        'parceiros_vant_5_desc': 'Start with a light, low-bureaucracy partnership and grow as results appear.',
+        'parceiros_vant_6_titulo': 'Social impact',
+        'parceiros_vant_6_desc': 'Help improve urban mobility in your region and build a more accessible city.',
+
+        'parceiros_passos_titulo': 'How the partnership works',
+        'parceiros_passos_subtitulo': 'A simple and direct process, from first contact to activation.',
+        'parceiros_passo_1_titulo': 'We talk',
+        'parceiros_passo_1_desc': 'We understand your goal and what makes sense for your audience.',
+        'parceiros_passo_2_titulo': 'We define the format',
+        'parceiros_passo_2_desc': 'Institutional, commercial or promotional — we choose the best model together.',
+        'parceiros_passo_3_titulo': 'We activate the partnership',
+        'parceiros_passo_3_desc': 'We place your brand on the website, app and communication materials.',
+        'parceiros_passo_4_titulo': 'We follow up together',
+        'parceiros_passo_4_desc': 'We adjust the partnership as the city and audience evolve.',
+
+        'parceiros_tipos_titulo': 'Partnership types',
+        'parceiros_tipos_subtitulo': 'Choose the format that best fits your profile.',
+        'parceiros_tipo_1_titulo': 'Institutional',
+        'parceiros_tipo_1_desc': 'Fatec, city hall, associations and educational institutions — support, validation and community connection.',
+        'parceiros_tipo_2_titulo': 'Commercial',
+        'parceiros_tipo_2_desc': 'Local businesses and services that want to be seen by people moving around the city every day.',
+        'parceiros_tipo_3_titulo': 'Promotional',
+        'parceiros_tipo_3_desc': 'Schools, companies and local supporters who help spread Voyage in your region.',
+
+        'parceiros_cta_titulo': 'Let\'s build together?',
+        'parceiros_cta_desc': 'Talk to the Voyage team and find out how your company, institution or business can be part of this transformation.',
+        'parceiros_cta_email': 'Send email',
+
+        'parceiros_nossos': 'Our Partners',
+        'parceiros_nossos_desc': 'Companies and institutions already with us',
+        'parceiros_telefone': 'Phone',
+
+        'min': 'minute',
+        'mins': 'minutes'
     },
 
     'es': {
-        // Header
         'nav_parceiros': 'Socios',
         'nav_blog': 'Blog',
         'nav_regioes': 'Regiones',
@@ -349,62 +357,88 @@ const translations = {
         'btn_instalar': 'Instala la App',
         'btn_toggle_dark': 'Alternar modo oscuro',
 
-        // Home
-        'home_tag': 'Transporte público más inteligente',
-        'home_titulo_1': 'Tu camino. Tu ciudad.',
-        'home_titulo_2': 'En la palma de tu mano.',
-        'home_desc': 'Con Voyage, consultas líneas y paradas, gestionas tu cartera de transporte y ves la información de movilidad disponible desde tu celular.',
-        'home_tag_2': 'Llegada a tiempo',
-        'home_titulo_3': 'Información de la flota',
-        'home_titulo_4': 'y las rutas.',
-        'home_desc_2': 'Consulta líneas, paradas y estimaciones de llegada. Las posiciones mostradas en esta versión son simuladas y no representan GPS en vivo.',
-        'home_tag_3': 'SIN FILAS, SIN PAPEL',
-        'home_titulo_5': 'Recarga tu saldo',
-        'home_titulo_6': 'desde tu celular.',
-        'home_desc_3': 'Gestiona tu cartera de transporte digital, consulta tu historial y prueba el flujo de recarga de demostración.',
-        'home_btn_1': 'Conoce la app',
-        'home_btn_2': 'Descubre funciones',
+        // Scroll Story
+        'tab_nearby': 'Ver tránsito cercano',
+        'tab_realtime': 'Datos en tiempo real',
+        'tab_plan': 'Planificar viaje',
+        'tab_go': 'IR',
+        
+        'card1_tag_1': '01 • Tiempo Real',
+        'card1_title_1': 'Todos los autobuses,<br>sin complicaciones',
+        'card1_desc_1': 'Vea todas las opciones de transporte cercanas tan pronto como abra la aplicación. Sin necesidad de buscar, mostramos los autobuses locales y mucho más.',
+        'card1_point_1': 'Predicción exacta',
+        'card1_point_2': 'Mapa interactivo',
 
-        // Regiões
+        'card1_tag_2': '01 • Precisión',
+        'card1_title_2': 'Los mejores datos,<br>punto final.',
+        'card1_desc_2': 'Gracias a las mejores fuentes de datos, puede ver su autobús acercándose a su parada en tiempo real. No más horarios desactualizados.',
+        'card1_point_3': 'Hora exacta de llegada',
+        'card1_point_4': 'Actualizaciones en vivo',
+
+        'card1_tag_3': '01 • Navegación',
+        'card1_title_3': 'Deja que GO<br>te guíe',
+        'card1_desc_3': 'Nuestra navegación paso a paso mantiene su viaje en marcha. Le diremos cuándo salir, cuándo se acerca su destino y cuándo bajar.',
+        'card1_point_5': 'Alertas de embarque',
+        'card1_point_6': 'Alerta de destino',
+
+        'map_search': '¿A dónde vas?',
+        'map_home': '32 min',
+        
+        'card2_tag': '02 • Billetera Digital',
+        'card2_title': 'Recarga sin colas ni papel',
+        'card2_desc': 'Olvídate de los billetes y las taquillas. Saldo, historial y recarga directamente en la app.',
+        'card2_point_1': 'Paga por teléfono',
+        'card2_point_2': 'Control de saldo',
+        'wallet_title': 'Voyage Billetera',
+        'wallet_balance': 'Saldo disponible',
+        'wallet_btn_topup': 'Recargar',
+        'wallet_btn_history': 'Historial',
+        'wallet_ticket_valid': 'Válido por 2h',
+
+        'card3_tag': '03 • Tu ciudad',
+        'card3_title': 'Hecho para tu rutina',
+        'card3_desc': 'Voyage nació para acercar la tecnología y el transporte público en ciudades como Matão y Taquaritinga.',
+        'card3_point_1': 'Regiones atendidas',
+        'card3_point_2': 'Información clara',
+        'city_next_bus': 'Próximo autobús',
+        'city_next_bus_time': '3 min',
+        'city_stop_sign': 'PARADA · CENTRO',
+
+        'card4_tag': '04 • Inclusión',
+        'card4_title': 'Movilidad para todos',
+        'card4_desc': 'Creemos que la tecnología debe incluir. Funciones de accesibilidad para la autonomía de todos.',
+        'card4_point_1': 'Filtros y alto contraste',
+        'card4_point_2': 'Soporte de Lengua de Signos',
+        'card4_btn': 'Conocer la app',
+
+        // Partners (home)
+        'partners_badge': 'Nuevo: Toca IR. Obtén un enlace. ¡Comparte tu viaje!',
+        'partners_title_1': 'Orgulloso de trabajar junto con',
+        'partners_title_2': '220+ socios de agencias',
+        'partners_subtitle': 'Desde pequeñas ciudades hasta grandes ciudades, Voyage es la aplicación que ayuda a los pasajeros a enamorarse de su agencia de transporte público, con un mejor diseño, datos y funciones.',
+        'partner_1_title': 'Personalizado para tu ciudad',
+        'partner_1_desc': 'Adaptamos la aplicación para satisfacer las necesidades de sus pasajeros. Solucionamos problemas de datos hiperlocales, agregamos su marca, permitimos que los pasajeros compren tarifas y ofrecemos soporte para sus sistemas bajo demanda y de bicicletas compartidas.',
+        'partner_2_title': 'Transmitimos a más pasajeros',
+        'partner_2_desc': 'Miles de pasajeros en su ciudad dependen de Voyage para descubrir desvíos, cambios en la red y problemas de servicio. Implemente el mensaje correcto para las personas correctas, con poco esfuerzo.',
+        'partner_3_title': 'Mejor feedback,<br>mejor servicio',
+        'partner_3_desc': 'Medimos la satisfacción en diferentes líneas, paradas, viajes y en toda su red. Utilice nuestras herramientas de feedback de pasajeros para investigar la limpieza de las paradas, la seguridad y los rebases cuando los autobuses se llenan.',
+
+        // Other sections
         'regioes_tag': 'Nuestras rutas',
         'regioes_titulo_1': 'Conectando ciudades.',
         'regioes_titulo_2': 'Transformando',
         'regioes_desc': 'Voyage está presente en las principales ciudades de la región, llevando movilidad inteligente y tecnología a tu día a día.',
         'regioes_btn': 'Ver Regiones',
-
-        // Visão
         'visao_tag': 'Nuestra Visión',
         'visao_titulo': 'Movilidad inteligente<br>para todos.',
         'visao_desc_1': 'Transformar la forma en que las personas se mueven por la ciudad, haciendo el transporte público más inteligente, accesible y conectado.',
         'visao_desc_2': 'Queremos que cada persona tenga más control sobre su viaje, sabiendo dónde está su autobús, cuánto tiene en su cartera y pudiendo gestionar sus viajes de forma sencilla, directamente desde su celular.',
         'visao_desc_3': 'Voyage busca acercar la tecnología y la movilidad para construir ciudades donde desplazarse sea más fácil, rápido y tranquilo.',
-
-        // Blog (Página Blog)
         'blog_tag': 'Voyage News',
         'blog_titulo': 'La información mueve más<br>que las carreteras.',
         'blog_desc': 'En el blog de Voyage, compartimos ideas, tendencias e historias sobre movilidad urbana, tecnología y el futuro de las ciudades. Porque entender el mundo que nos rodea es el primer paso para transformarlo.',
         'blog_btn': 'Acceder al Blog',
-        'blog_hero_tag': 'Voyage News',
-        'blog_hero_titulo': 'Las últimas novedades<br>de Voyage',
-        'blog_hero_desc': 'Entérate de todo lo que está pasando con Voyage, nuestras expansiones, novedades de la app y mucho más.',
-        'blog_tag_1': 'Expansión',
-        'blog_titulo_1': 'Voyage llegó a Matão',
-        'blog_desc_1': 'La ciudad de Matão ahora es parte de nuestra ruta. Consulta líneas y paradas y gestiona tu cartera de transporte desde el celular.',
-        'blog_tag_2': 'Expansión',
-        'blog_titulo_2': 'Voyage llegó a Taquaritinga',
-        'blog_desc_2': 'Taquaritinga también fue incluida! Ahora puedes disfrutar de una movilidad más inteligente y conectada.',
-        'blog_tag_3': 'Tutorial',
-        'blog_titulo_3': 'Cómo Usar Voyage',
-        'blog_desc_3': 'Aprende paso a paso cómo seguir tu autobús, gestionar tu cartera y recargar tu saldo a través de la app.',
-        'blog_tag_4': 'Lanzamiento',
-        'blog_titulo_4': '¡Ya está disponible la primera versión de la App de Voyage, ve a probarla!',
-        'blog_desc_4': 'Nuestra app ya está disponible para descargar! Pruébala ahora y accede a todas las funciones de Voyage.',
-        'blog_tag_5': 'Socio',
-        'blog_titulo_5': '¡YA ESTÁN ABIERTAS LAS INSCRIPCIONES DEL VESTIBULAR DE NUESTRO SOCIO FATEC TAQUARITINGA, CORRE E INSCRÍBETE!',
-        'blog_desc_5': 'Fatec Taquaritinga, nuestro socio, tiene inscripciones abiertas para el vestibular. No pierdas la oportunidad de ingresar a una de las mejores instituciones de la región!',
-        'blog_btn_card': 'Leer más',
-
-        // Footer
+        
         'footer_bemvindo': 'Bienvenido',
         'footer_sobre': 'Sobre Nosotros',
         'footer_contato': 'Contacto',
@@ -413,63 +447,7 @@ const translations = {
         'footer_equipe': 'Equipo',
         'footer_privacidade': 'Privacidad',
         'footer_termos': 'Términos de Uso',
-        'footer_credit': 'Imagen por',
-
-        // ===== PÁGINA PARCEIROS =====
-        'parceiros_titulo': '¿Cómo podemos trabajar juntos?',
-        'parceiros_subtitulo': 'Creemos que las alianzas son esenciales para transformar la movilidad urbana. Vea las formas de colaborar con Voyage:',
-        'parceiros_guia': 'Guía',
-        'parceiros_guia_desc': 'Actúa como guía para la comunidad, mostrando cómo funciona Voyage y ayudando a orientar a nuevos usuarios.',
-        'parceiros_informar': 'Informar',
-        'parceiros_informar_desc': 'Promociona Voyage en tu red, ya sea en empresas, escuelas o grupos comunitarios de tu región.',
-        'parceiros_ouvir': 'Escuchar',
-        'parceiros_ouvir_desc': 'Ayúdanos a entender las necesidades de la población, escuchando sugerencias y comentarios para mejorar cada vez más el servicio.',
-        'parceiros_nossos': 'Nuestros Socios',
-        'parceiros_nossos_desc': 'Empresas e instituciones que ya están con nosotros',
-        'parceiros_vazio': 'Aún no hay socios',
-        'parceiros_vazio_desc': 'Estamos en fase de expansión y buscando empresas e instituciones que compartan nuestra misión. ¡Sé el primero!',
-        'parceiros_btn': 'Quiero ser socio',
-        'parceiros_contato_titulo': 'Habla con nosotros',
-        'parceiros_contato_desc': 'Si te interesa convertirte en socio o necesitas más información, contáctanos a través de los siguientes canales:',
-        'parceiros_telefone': 'Teléfono',
-
-        // ===== PÁGINA REGIÕES =====
-        'regioes_hero_titulo': 'Descubre si Voyage<br>está en tu Ciudad',
-        'regioes_hero_desc': 'Estamos expandiendo nuestras operaciones para llevar movilidad inteligente a cada vez más personas. Consulta las regiones donde la app ya está disponible.',
-        'cidades_titulo': 'Estado de São Paulo',
-        'cidades_subtitulo': 'Ciudades donde Voyage ya está operando',
-        'cidades_placeholder': 'Buscar ciudad...',
-        'cidade_operacao': 'En operación',
-
-        // ===== PÁGINA SOBRE NÓS =====
-        'sobre_tag': 'Quiénes Somos',
-        'sobre_titulo': 'Voyage es un proyecto de <br><strong>Fatec Taquaritinga</strong>',
-        'sobre_desc_1': 'Desarrollado por estudiantes del curso de Análisis y Desarrollo de Sistemas, Voyage nació con el propósito de unir tecnología y movilidad urbana. Nuestro objetivo es transformar la experiencia del transporte público, ofreciendo una solución inteligente, accesible y conectada para todos.',
-        'sobre_desc_2': 'Este proyecto es fruto de mucho estudio, dedicación y trabajo en equipo, reflejando el espíritu innovador de Fatec Taquaritinga.',
         
-        'equipe_tag': 'Nuestro Equipo',
-        'equipe_titulo': 'Quiénes hicieron posible Voyage',
-        'equipe_subtitulo': 'Conoce a los estudiantes que desarrollaron este proyecto.',
-        'equipe_role_1': 'Desarrollador Front-end',
-        'equipe_desc_1': 'Responsable de la interfaz, diseño responsivo y experiencia del usuario.',
-        'equipe_role_2': 'Desarrollador Back-end',
-        'equipe_desc_2': 'Responsable de la lógica de programación, base de datos e integraciones.',
-        'equipe_role_3': 'Diseñador y UX',
-        'equipe_desc_3': 'Responsable de la identidad visual, prototipos y usabilidad de la app.',
-        'equipe_role_4': 'Gestor de Proyecto',
-        'equipe_desc_4': 'Responsable de la planificación, organización de tareas y documentación.',
-        
-        'privacidade_tag': 'Seguridad',
-        'privacidade_titulo': 'Política de Privacidad',
-        'privacidade_desc': 'Conoce cómo recopilamos, usamos y protegemos tus datos personales. Nuestra política de privacidad está disponible para descargar en PDF.',
-        'privacidade_btn': 'Descargar PDF',
-        
-        'termos_tag': 'Derechos y Deberes',
-        'termos_titulo': 'Términos de Uso',
-        'termos_desc': 'Lee atentamente los términos y condiciones para usar la aplicación Voyage. Tus derechos y responsabilidades están detallados en el documento a continuación.',
-        'termos_btn': 'Descargar PDF',
-
-        // ===== ACESSIBILIDADE =====
         'acessibilidade_titulo': 'Accesibilidad',
         'acessibilidade_filtros': 'Filtros de Daltonismo',
         'acessibilidade_padrao': 'Modo Estándar',
@@ -478,36 +456,76 @@ const translations = {
         'acessibilidade_tritanopia': 'Tritanopia',
         'acessibilidade_acromatopsia': 'Acromatopsia',
 
-                // ===== PÁGINA LOGIN =====
-        'login_titulo': 'ÁREA ADMIN',
-        'login_subtitulo': 'Acceso restringido al equipo administrativo',
-        'login_email_placeholder': 'Ingresa tu correo',
-        'login_senha_placeholder': 'Ingresa tu contraseña',
-        'login_lembrar': 'Recordarme',
-        'login_esqueceu': 'Recuperación de contraseña no configurada',
-        'login_btn_entrar': 'ENTRAR',
-        'login_sem_conta': '¿No tienes cuenta ADMIN?',
-        'login_registrar_link': 'Registro administrativo no disponible',
-        'login_registro_titulo': 'NUEVO ADMIN',
-        'login_registro_subtitulo': 'Crea tu cuenta administrativa',
-        'login_reg_nome': 'Ingresa tu nombre completo',
-        'login_reg_email': 'Ingresa tu correo',
-        'login_reg_codigo': 'Código de acceso ADMIN',
-        'login_reg_senha': 'Ingresa tu contraseña',
-        'login_reg_confirma': 'Confirma tu contraseña',
-        'login_reg_termos': 'Acepto los términos',
-        'login_btn_registrar': 'REGISTRAR',
-        'login_ja_conta': '¿Ya tienes cuenta?',
-        'login_fazer_login_link': 'Haz clic aquí para iniciar sesión',
-        'login_painel_titulo': 'Bienvenido al<br>Área ADMIN',
-        'login_painel_desc': 'Gestiona el sistema Voyage de forma simple, segura y centralizada. Este panel es exclusivo para el equipo administrativo.',
-        'login_painel_info1': 'Acceso seguro y cifrado',
-        'login_painel_info2': 'Equipo Voyage',
-        'login_painel_info3': 'Soporte 24/7',
-        'login_voltar': 'Volver'
+        // ===== PÁGINA APP =====
+        'app_badge': 'Aplicación oficial',
+        'app_titulo': 'Lleva Voyage<br>en tu bolsillo',
+        'app_desc': 'Consulta líneas y paradas, gestiona tu cartera de transporte y sigue la información disponible en la aplicación. Movilidad inteligente en la palma de tu mano.',
+        'app_feat_1': 'Información de líneas y paradas',
+        'app_feat_2': 'Cartera digital y recarga de demostración',
+        'app_feat_3': 'Estimaciones de llegada simuladas',
+        'app_feat_4': 'Simple, rápido y seguro',
+        'app_playstore_avail': 'Disponible en',
+        'app_playstore_name': 'Google Play',
+        'app_qr_hint': 'O escanea el código QR al lado',
+        'app_qr_caption': 'Escanea para descargar',
 
+        // ===== PÁGINA PARCEIROS =====
+        'parceiros_hero_tag': 'Sé un socio Voyage',
+        'parceiros_hero_titulo': 'Socios que mueven la ciudad con nosotros',
+        'parceiros_hero_subtitulo': 'Voyage conecta tecnología y transporte público. Quien se asocia con nosotros gana visibilidad, impacto local y un canal directo con quienes usan el transporte todos los días.',
+        'parceiros_hero_cta': 'Quiero ser socio',
+
+        'parceiros_vantagens_titulo': '¿Por qué ser socio de Voyage?',
+        'parceiros_vantagens_subtitulo': 'Una asociación con propósito, hecha para conectar tu marca con el día a día de quienes usan el transporte público.',
+        'parceiros_vant_1_titulo': 'Visibilidad local',
+        'parceiros_vant_1_desc': 'Tu marca presente en el sitio y en la app de Voyage, vista a diario por quienes circulan por la ciudad.',
+        'parceiros_vant_2_titulo': 'Público real',
+        'parceiros_vant_2_desc': 'Estudiantes, trabajadores y pasajeros del transporte público — un público diverso y comprometido.',
+        'parceiros_vant_3_titulo': 'Imagen de innovación',
+        'parceiros_vant_3_desc': 'Asocia tu marca a una solución de movilidad urbana moderna, digital y con propósito.',
+        'parceiros_vant_4_titulo': 'Canal con la comunidad',
+        'parceiros_vant_4_desc': 'Comunicación directa con quienes usan el transporte todos los días, generando relación real.',
+        'parceiros_vant_5_titulo': 'Baja fricción al inicio',
+        'parceiros_vant_5_desc': 'Comienza con una asociación ligera, sin burocracia, y crece según aparezcan los resultados.',
+        'parceiros_vant_6_titulo': 'Impacto social',
+        'parceiros_vant_6_desc': 'Contribuye a mejorar la movilidad urbana de tu región y a una ciudad más accesible.',
+
+        'parceiros_passos_titulo': 'Cómo funciona la asociación',
+        'parceiros_passos_subtitulo': 'Un proceso simple y directo, del primer contacto a la activación.',
+        'parceiros_passo_1_titulo': 'Conversamos',
+        'parceiros_passo_1_desc': 'Entendemos tu objetivo y lo que tiene sentido para tu público.',
+        'parceiros_passo_2_titulo': 'Definimos el formato',
+        'parceiros_passo_2_desc': 'Institucional, comercial o de divulgación — elegimos juntos el mejor modelo.',
+        'parceiros_passo_3_titulo': 'Activamos la asociación',
+        'parceiros_passo_3_desc': 'Colocamos tu marca en el sitio, en la app y en los materiales de comunicación.',
+        'parceiros_passo_4_titulo': 'Acompañamos juntos',
+        'parceiros_passo_4_desc': 'Ajustamos la asociación a medida que la ciudad y el público evolucionan.',
+
+        'parceiros_tipos_titulo': 'Tipos de asociación',
+        'parceiros_tipos_subtitulo': 'Elige el formato que mejor se adapte a tu perfil.',
+        'parceiros_tipo_1_titulo': 'Institucional',
+        'parceiros_tipo_1_desc': 'Fatec, ayuntamiento, asociaciones e instituciones educativas — apoyo, validación y conexión con la comunidad.',
+        'parceiros_tipo_2_titulo': 'Comercial',
+        'parceiros_tipo_2_desc': 'Comercio y servicios locales que quieren aparecer ante quienes circulan por la ciudad todos los días.',
+        'parceiros_tipo_3_titulo': 'Divulgación',
+        'parceiros_tipo_3_desc': 'Escuelas, empresas y simpatizantes locales que ayudan a difundir Voyage en tu región.',
+
+        'parceiros_cta_titulo': '¿Construimos juntos?',
+        'parceiros_cta_desc': 'Habla con el equipo de Voyage y descubre cómo tu empresa, institución o comercio puede formar parte de esta transformación.',
+        'parceiros_cta_email': 'Enviar correo',
+
+        'parceiros_nossos': 'Nuestros Socios',
+        'parceiros_nossos_desc': 'Empresas e instituciones que ya están con nosotros',
+        'parceiros_telefone': 'Teléfono',
+
+        'min': 'minuto',
+        'mins': 'minutos'
     }
 };
+
+// =============================================
+// FUNÇÕES
+// =============================================
 
 // Função para abrir/fechar o menu de idiomas
 function toggleLanguageMenu() {
@@ -519,16 +537,13 @@ function toggleLanguageMenu() {
 
 // Função para trocar o idioma
 function setLanguage(lang) {
-    // Salva a preferência
     localStorage.setItem('voyage-language', lang);
-
-    // Dispara o evento para o noticia.js re-carregar a notícia
     window.dispatchEvent(new Event('languageChanged'));
 
-    // Traduz todos os elementos com data-i18n
+    // Traduz todos os elementos
     document.querySelectorAll('[data-i18n]').forEach(element => {
         const key = element.getAttribute('data-i18n');
-        if (translations[lang][key]) {
+        if (translations[lang] && translations[lang][key]) {
             element.innerHTML = translations[lang][key];
         }
     });
@@ -542,18 +557,19 @@ function setLanguage(lang) {
     // Atualiza o botão ativo no menu
     document.querySelectorAll('.language-menu button').forEach(btn => {
         btn.classList.remove('active');
-        if (btn.getAttribute('onclick').includes(`'${lang}'`)) {
+        const onclickAttr = btn.getAttribute('onclick') || '';
+        if (onclickAttr.includes(`'${lang}'`)) {
             btn.classList.add('active');
         }
     });
 
-    // Fecha o menu após selecionar
+    // Fecha o menu
     const menu = document.getElementById('languageMenu');
     if (menu) {
         menu.classList.remove('open');
     }
 
-    // Mostra mensagem personalizada
+    // Toast de confirmação
     const langToast = document.getElementById('languageToast');
     if (langToast) {
         const messages = {

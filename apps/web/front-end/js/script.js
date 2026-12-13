@@ -1,93 +1,201 @@
+/* =========================================================
+   1. LOOP DE CIDADES (Matão <-> Taquaritinga)
+   ========================================================= */
+// Verifica se o elemento existe na página antes de rodar o script
+const cityText = document.getElementById('changing-city');
+if (cityText) {
+    const cityImages = document.querySelectorAll('.city-image');
+    const creditText = document.getElementById('creditText');
+    const cities = ['Matão', 'Taquaritinga'];
+    let currentCityIndex = 0;
 
-    // Lógica do Carrossel de Cards
-    const cards = document.querySelectorAll('.card');
-    const dots = document.querySelectorAll('.dot');
-    const prevBtn = document.getElementById('prevCard');
-    const nextBtn = document.getElementById('nextCard');
-    let currentCard = 0;
+    setInterval(() => {
+        currentCityIndex = (currentCityIndex + 1) % cities.length;
+        const nextCity = cities[currentCityIndex];
 
-    function updateCarousel(index) {
-        // Remove classe ativa de todos
-        cards.forEach(card => card.classList.remove('active'));
-        dots.forEach(dot => dot.classList.remove('active'));
+        cityText.style.opacity = '0';
+        setTimeout(() => {
+            cityText.textContent = nextCity;
+            cityText.style.opacity = '1';
+        }, 300);
 
-        // Adiciona ao card e dot atual
-        cards[index].classList.add('active');
-        dots[index].classList.add('active');
-        currentCard = index;
+        if (cityImages.length > 0) {
+            cityImages.forEach(img => {
+                img.classList.remove('active');
+                if (img.dataset.city === nextCity) {
+                    img.classList.add('active');
+
+                    if (creditText) {
+                        const url = (() => {
+                            try {
+                                const parsed = new URL(img.dataset.creditLink || '', window.location.href);
+                                return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : null;
+                            } catch {
+                                return null;
+                            }
+                        })();
+
+                        creditText.replaceChildren(document.createTextNode('Foto: '));
+                        if (url) {
+                            const link = document.createElement('a');
+                            link.href = url;
+                            link.target = '_blank';
+                            link.rel = 'noopener noreferrer';
+                            link.textContent = img.dataset.credit || 'Crédito da imagem';
+                            creditText.appendChild(link);
+                        } else {
+                            creditText.appendChild(document.createTextNode(img.dataset.credit || ''));
+                        }
+                    }
+                }
+            });
+        }
+    }, 4000);
+}
+
+/* =========================================================
+   2. STICKY CARDS — revela texto ao entrar na tela
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+    const stackCards = document.querySelectorAll('.stack-card');
+    if (stackCards.length === 0) return;
+
+    if (!('IntersectionObserver' in window)) {
+        stackCards.forEach(card => card.classList.add('is-visible'));
+        return;
     }
 
-    // Eventos das bolinhas
-    dots.forEach((dot, index) => {
-        dot.addEventListener('click', () => updateCarousel(index));
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('is-visible');
+            }
+        });
+    }, {
+        threshold: 0.18,
+        rootMargin: '0px 0px -12% 0px'
     });
 
-    // Eventos das setas
-    prevBtn.addEventListener('click', () => {
-        let newIndex = currentCard - 1;
-        if (newIndex < 0) newIndex = cards.length - 1;
-        updateCarousel(newIndex);
-    });
+    stackCards.forEach(card => observer.observe(card));
+});
 
-    nextBtn.addEventListener('click', () => {
-        let newIndex = currentCard + 1;
-        if (newIndex >= cards.length) newIndex = 0;
-        updateCarousel(newIndex);
-    });
+/* =========================================================
+   3. INTERATIVIDADE DO CARD 1 + TRADUÇÃO DINÂMICA
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+    const tabs = document.querySelectorAll('#card1-tabs .tag');
+    if (!tabs || tabs.length === 0) return; // Se não houver abas na página, para por aqui.
 
+    const titleEl = document.getElementById('card1-title');
+    const descEl = document.getElementById('card1-desc');
+    const tagEl = document.getElementById('card1-tag');
+    const pointsEl = document.getElementById('card1-points');
 
-// ===== Lógica do Loop de Cidades (Matão <-> Taquaritinga) =====
-const cityText = document.getElementById('changing-city');
-const cityImages = document.querySelectorAll('.city-image');
-const creditText = document.getElementById('creditText');
-const creditLink = document.getElementById('creditLink');
-const cities = ['Matão', 'Taquaritinga'];
-let currentCityIndex = 0;
+    // Função para buscar os textos no idioma atual
+    function getContentData() {
+        const lang = localStorage.getItem('voyage-language') || 'pt';
+        // Verifica se o dicionário translations existe para evitar erro
+        if (typeof translations === 'undefined') return null;
+        
+        const t = translations[lang] || translations['pt']; 
+        
+        return {
+            nearby: {
+                tag: t['card1_tag_1'],
+                title: t['card1_title_1'],
+                desc: t['card1_desc_1'],
+                points: `<li><i class="bi bi-check-circle-fill"></i> ${t['card1_point_1']}</li><li><i class="bi bi-check-circle-fill"></i> ${t['card1_point_2']}</li>`
+            },
+            realtime: {
+                tag: t['card1_tag_2'],
+                title: t['card1_title_2'],
+                desc: t['card1_desc_2'],
+                points: `<li><i class="bi bi-check-circle-fill"></i> ${t['card1_point_3']}</li><li><i class="bi bi-check-circle-fill"></i> ${t['card1_point_4']}</li>`
+            },
+            plan: {
+                tag: t['card1_tag_3'],
+                title: t['card1_title_3'],
+                desc: t['card1_desc_3'],
+                points: `<li><i class="bi bi-check-circle-fill"></i> ${t['card1_point_5']}</li><li><i class="bi bi-check-circle-fill"></i> ${t['card1_point_6']}</li>`
+            }
+        };
+    }
 
-function changeCity() {
-    // Alterna o índice
-    currentCityIndex = (currentCityIndex + 1) % cities.length;
-    const nextCity = cities[currentCityIndex];
+    // Função que anima a troca de texto
+    function updateCardContent(target) {
+        const contentData = getContentData();
+        if (!contentData) return; // Se translations não carregou, aborta sem quebrar
 
-    // 1. Troca o texto com um pequeno fade (opcional)
-    cityText.style.opacity = '0';
-    setTimeout(() => {
-        cityText.textContent = nextCity;
-        cityText.style.opacity = '1';
-    }, 300);
+        const data = contentData[target];
 
-    // 2. Troca a imagem e atualiza os créditos
-    cityImages.forEach(img => {
-        img.classList.remove('active');
-        if (img.dataset.city === nextCity) {
-            img.classList.add('active');
+        titleEl.style.opacity = '0';
+        descEl.style.opacity = '0';
+        
+        setTimeout(() => {
+            titleEl.innerHTML = data.title;
+            descEl.textContent = data.desc;
+            tagEl.textContent = data.tag;
+            pointsEl.innerHTML = data.points;
             
-            // Atualiza os créditos
-            if (creditText && creditLink) {
-                const url = (() => {
-                    try {
-                        const parsed = new URL(img.dataset.creditLink || '', window.location.href);
-                        return ['http:', 'https:'].includes(parsed.protocol) ? parsed.href : null;
-                    } catch {
-                        return null;
-                    }
-                })();
+            titleEl.style.opacity = '1';
+            descEl.style.opacity = '1';
+        }, 300);
 
-                creditText.replaceChildren(document.createTextNode('Foto: '));
-                if (url) {
-                    const link = document.createElement('a');
-                    link.href = url;
-                    link.target = '_blank';
-                    link.rel = 'noopener noreferrer';
-                    link.textContent = img.dataset.credit || 'Crédito da imagem';
-                    creditText.appendChild(link);
-                } else {
-                    creditText.appendChild(document.createTextNode(img.dataset.credit || ''));
-                }
+        document.querySelectorAll('.visual-state').forEach(vis => vis.classList.remove('active'));
+        const targetVisual = document.getElementById(`visual-${target}`);
+        if (targetVisual) {
+            targetVisual.classList.add('active');
+        }
+    }
+
+    // Cliques nas abas
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+            updateCardContent(tab.dataset.target);
+        });
+    });
+
+    // Ouve o evento de mudança de idioma do idioma.js
+    window.addEventListener('languageChanged', () => {
+        const activeTab = document.querySelector('#card1-tabs .tag.active');
+        if (activeTab) {
+            const target = activeTab.dataset.target;
+            const contentData = getContentData();
+            
+            if (contentData && contentData[target]) {
+                const data = contentData[target];
+                titleEl.innerHTML = data.title;
+                descEl.textContent = data.desc;
+                tagEl.textContent = data.tag;
+                pointsEl.innerHTML = data.points;
             }
         }
     });
-}
+});
 
-// Inicia o loop a cada 4 segundos
-setInterval(changeCity, 4000);
+/* =========================================================
+   4. ANIMAÇÕES DE SCROLL (Voyage News & Nossa Visão)
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+    const animatedSections = document.querySelectorAll('.vision-section, .blog-section');
+    if (animatedSections.length === 0) return;
+
+    if ('IntersectionObserver' in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('in-view');
+                }
+            });
+        }, {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        });
+
+        animatedSections.forEach(section => sectionObserver.observe(section));
+    } else {
+        animatedSections.forEach(section => section.classList.add('in-view'));
+    }
+});

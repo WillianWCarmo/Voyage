@@ -601,3 +601,279 @@ body.dark-mode .noticia-btn-fatec {
 body.dark-mode .noticia-btn-fatec:hover {
     box-shadow: 0 8px 25px rgba(0, 201, 167, 0.5);
 }
+
+/* ===== SCROLL STORY - MODO NOTURNO ===== */
+body.dark-mode .scroll-story {
+    background: transparent;
+}
+
+body.dark-mode .stack-card {
+    box-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* ===== NOVA SEÇÃO PARCEIROS - MODO NOTURNO ===== */
+body.dark-mode .partners-section {
+    background: transparent;
+}
+
+body.dark-mode .partners-badge {
+    background: rgba(0, 0, 0, 0.3);
+    color: #00C9A7;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+body.dark-mode .partners-title {
+    color: #e0e0e0;
+}
+
+body.dark-mode .partners-title span {
+    color: #4dd0e1; /* Azul claro/ciano */
+}
+
+body.dark-mode .partners-subtitle {
+    color: #b0b0b0;
+}
+
+body.dark-mode .partner-card {
+    background: #1a2e35; /* Mesmo tom de verde escuro usado no resto do site */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .partner-card:hover {
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .partner-card h3 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .partner-card p {
+    color: #b0b0b0;
+}
+
+/* =============================================
+   PÁGINA APP — MODO NOTURNO
+   ============================================= */
+
+body.dark-mode .app-content {
+    background: transparent;
+}
+
+body.dark-mode .app-badge {
+    background: rgba(0, 201, 167, 0.15);
+    color: #00C9A7;
+}
+
+body.dark-mode .app-text h1 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .app-desc {
+    color: #b0b0b0;
+}
+
+body.dark-mode .app-features li {
+    color: #b0b0b0;
+}
+
+body.dark-mode .app-features i {
+    background: #1a2e35;
+    color: #00C9A7;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .btn-playstore {
+    background: #0a1f3a;
+    border: 1px solid rgba(0, 201, 167, 0.2);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .btn-playstore:hover {
+    background: #1a2e35;
+    border-color: rgba(0, 201, 167, 0.45);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+}
+
+body.dark-mode .app-qr-hint,
+body.dark-mode .qr-caption {
+    color: #b0b0b0;
+}
+
+body.dark-mode .app-image-container img {
+    /* mantém o QR Code branco e nítido (contraste para leitura) */
+    filter: none;
+    background: #ffffff;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+/* =============================================
+   PÁGINA PARCEIROS — NOVAS SEÇÕES — MODO NOTURNO
+   ============================================= */
+
+/* Hero */
+body.dark-mode .parceiros-hero {
+    background: linear-gradient(135deg, #05101f 0%, #0F2C59 50%, #0a2e28 100%);
+}
+
+body.dark-mode .parceiros-hero-tag {
+    background: rgba(0, 201, 167, 0.12);
+    border-color: rgba(0, 201, 167, 0.3);
+    color: #00C9A7;
+}
+
+body.dark-mode .parceiros-hero h1 {
+    color: #f0fdfa;
+    text-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+}
+
+body.dark-mode .parceiros-hero-subtitle {
+    color: #cbd5e1;
+}
+
+body.dark-mode .btn-hero-cta {
+    background: #0F2C59;
+    color: #ffffff;
+    border: 1px solid rgba(0, 201, 167, 0.4);
+}
+
+body.dark-mode .btn-hero-cta:hover {
+    background: #1a2e35;
+    color: #00C9A7;
+}
+
+body.dark-mode .btn-hero-cta i {
+    color: #00C9A7;
+}
+
+/* Vantagens */
+body.dark-mode .parceiros-vantagens-section {
+    background: transparent;
+}
+
+body.dark-mode .parceiros-vantagens-container h2,
+body.dark-mode .parceiros-passos-container h2,
+body.dark-mode .parceiros-tipos-container h2 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .section-subtitle,
+body.dark-mode .nossos-parceiros-subtitle {
+    color: #b0b0b0;
+}
+
+body.dark-mode .vantagem-card {
+    background: #1a2e35;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    border-color: rgba(255, 255, 255, 0.05);
+}
+
+body.dark-mode .vantagem-card:hover {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+body.dark-mode .vantagem-card h3 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .vantagem-card p {
+    color: #b0b0b0;
+}
+
+/* Como funciona */
+body.dark-mode .parceiros-passos-section {
+    background: transparent;
+}
+
+body.dark-mode .passo-card {
+    background: #1a2e35;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .passo-card:hover {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+body.dark-mode .passo-card h3 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .passo-card p {
+    color: #b0b0b0;
+}
+
+/* Tipos de parceria */
+body.dark-mode .parceiros-tipos-section {
+    background: transparent;
+}
+
+body.dark-mode .tipo-card {
+    background: #1a2e35;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
+body.dark-mode .tipo-card:hover {
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
+}
+
+body.dark-mode .tipo-card h3 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .tipo-card p {
+    color: #b0b0b0;
+}
+
+body.dark-mode .tipo-icon {
+    background: rgba(0, 201, 167, 0.15);
+    color: #00C9A7;
+}
+
+/* CTA final */
+body.dark-mode .parceiros-cta-final {
+    background: linear-gradient(135deg, #05101f 0%, #0a1f3a 100%);
+}
+
+body.dark-mode .parceiros-cta-container h2 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .parceiros-cta-container p {
+    color: #b0b0b0;
+}
+
+body.dark-mode .btn-cta-secondary {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.15);
+    color: #e0e0e0;
+}
+
+body.dark-mode .btn-cta-secondary:hover {
+    background: rgba(0, 201, 167, 0.15);
+    color: #00C9A7;
+}
+
+/* Empty state / cards vindos do Supabase */
+body.dark-mode .parceiros-empty-state h3,
+body.dark-mode .parceiros-lista .parceiro-card h3 {
+    color: #e0e0e0;
+}
+
+body.dark-mode .parceiros-empty-state p,
+body.dark-mode .parceiros-lista .parceiro-card p {
+    color: #b0b0b0;
+}
+
+/* =============================================
+   PÁGINA APP / PARCEIROS — AJUSTES NO MOBILE
+   ============================================= */
+
+@media (max-width: 900px) {
+    body.dark-mode .btn-hero-cta,
+    body.dark-mode .btn-cta-primary,
+    body.dark-mode .btn-cta-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}

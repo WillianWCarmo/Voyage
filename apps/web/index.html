@@ -13,13 +13,13 @@
 
 <body>
     <div class="container">
+        <!-- HEADER -->
         <header class="header">
             <div class="brand">
                 <img src="./front-end/img/voyage_logo.svg" data-src-normal="./front-end/img/voyage_logo.svg"
                     data-src-noturna="./front-end/img/voyage_logo_noturna.svg" alt="Logo Voyage" class="logo">
                 <span class="brand-name">Voyage</span>
             </div>
-            <!-- Menu de navegação à direita -->
             <nav class="nav-menu">
                 <ul>
                     <li><a href="./front-end/pages/parceiros.html" data-i18n="nav_parceiros">Parceiros</a></li>
@@ -30,7 +30,7 @@
             </nav>
             <a href="./front-end/pages/app.html" class="btn-install" data-i18n="btn_instalar"><i
                     class="bi bi-download"></i> Instale o App</a>
-            <button onclick="toggleDarkMode()" class="dark-mode-toggle" aria-label="Alternar modo noturno">
+            <button onclick="toggleDarkMode()" class="dark-mode-toggle" aria-label="Alternar modo noturno" data-i18n-title="btn_toggle_dark">
                 <i class="bi bi-moon-stars-fill" id="darkModeIcon"></i>
             </button>
             <div class="language-selector">
@@ -45,170 +45,369 @@
             </div>
         </header>
 
-        <!-- ===== MAIN / CARROSSEL DE CARDS ===== -->
-        <main class="main-content">
+        <!-- ===== STORY SCROLL — STICKY STACKING ===== -->
+        <section class="scroll-story" id="scrollStory">
+            <div class="stack-container">
 
-            <!-- Container dos Cards -->
-            <div class="cards-slider" id="cardsSlider">
+                <!-- Card 1: Mapa (Interativo) -->
+                <div class="stack-card bg-blue-1">
+                    <div class="stack-inner">
+                        <div class="stack-text">
+                            <div class="interactive-tags" id="card1-tabs">
+                                <button class="tag active" data-target="nearby" data-i18n="tab_nearby">Ver trânsito próximo</button>
+                                <button class="tag" data-target="realtime" data-i18n="tab_realtime">Dados em tempo real</button>
+                                <button class="tag" data-target="plan" data-i18n="tab_plan">Planejar viagem</button>
+                                <button class="tag go" data-target="plan" data-i18n="tab_go">IR</button>
+                            </div>
+                            
+                            <span class="stack-tag" id="card1-tag" data-i18n="card1_tag_1">01 • Tempo Real</span>
+                            <h2 id="card1-title" data-i18n="card1_title_1">Todos os ônibus,<br>sem complicação</h2>
+                            <p id="card1-desc" data-i18n="card1_desc_1">Veja todas as opções de transporte próximas assim que abrir o app. Sem precisar buscar, mostramos os ônibus locais e muito mais.</p>
+                            
+                            <ul class="stack-points" id="card1-points">
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card1_point_1">Previsão exata</span></li>
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card1_point_2">Mapa interativo</span></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="stack-visual">
+                            <!-- Visual 1: Mapa Realista -->
+                            <div class="visual-state active" id="visual-nearby">
+                                <div class="realistic-map">
+                                    <div class="map-search-ui">
+                                        <i class="bi bi-search"></i> <span data-i18n="map_search">Onde você vai?</span>
+                                    </div>
+                                    <div class="map-home-ui">
+                                        <i class="bi bi-house-door-fill"></i> <span data-i18n="map_home">32 min</span>
+                                    </div>
+                                    
+                                    <div class="map-block-real b1"></div>
+                                    <div class="map-block-real b2"></div>
+                                    <div class="map-block-real b3"></div>
+                                    <div class="map-block-real b4"></div>
+                                    <div class="map-block-real park"></div>
+                                    
+                                    <svg class="map-route-svg" viewBox="0 0 100 100" preserveAspectRatio="none">
+                                        <path d="M -10 80 Q 30 80 40 50 T 80 10 L 110 10" fill="none" stroke="#60a5fa" stroke-width="8" stroke-linecap="round" opacity="0.4"/>
+                                        <path d="M -10 80 Q 30 80 40 50 T 80 10 L 110 10" fill="none" stroke="#1e3a8a" stroke-width="4" stroke-linecap="round"/>
+                                    </svg>
+                                    
+                                    <div class="bus-icon-real">
+                                        <i class="bi bi-bus-front-fill"></i>
+                                    </div>
+                                    
+                                    <div class="map-pin-real start"></div>
+                                    <div class="map-pin-real end"></div>
+                                </div>
+                            </div>
 
+                            <!-- Visual 2: Dados Reais -->
+                            <div class="visual-state" id="visual-realtime">
+                                <div class="prop-satellite"><i class="bi bi-broadcast"></i></div>
+                                <div class="prop-stopwatch"><i class="bi bi-stopwatch"></i></div>
+                                
+                                <div class="phone-mockup">
+                                    <div class="phone-notch"></div>
+                                    <div class="phone-screen screen-realtime">
+                                        <div class="rt-header">
+                                            <div class="rt-badge"><i class="bi bi-bus-front"></i> 15th</div>
+                                            <h2>38</h2>
+                                            <button class="rt-close"><i class="bi bi-x-lg"></i></button>
+                                        </div>
+                                        <div class="rt-map-route"></div>
+                                        <div class="rt-info">
+                                            <span><i class="bi bi-geo-alt-fill"></i> Southbound</span>
+                                            <button class="btn-go">GO</button>
+                                        </div>
+                                        <div class="rt-times">
+                                            <div class="time-card active"><strong>1</strong><span data-i18n="min">minuto</span></div>
+                                            <div class="time-card"><strong>7</strong><span data-i18n="mins">minutos</span></div>
+                                            <div class="time-card schedule">
+                                                <strong>16</strong><span data-i18n="mins">minutos</span>
+                                                <div class="schedule-tag">SCHEDULE</div>
+                                            </div>
+                                        </div>
+                                        <div class="rt-tags">
+                                            <span class="rt-tag"><i class="bi bi-cone-striped"></i> Modified service</span>
+                                            <span class="rt-tag"><i class="bi bi-star-fill"></i> 4.7</span>
+                                            <span class="rt-tag"><i class="bi bi-wallet2"></i> $2.40</span>
+                                        </div>
+                                        <div class="rt-route-list">
+                                            <div class="rt-route-item">
+                                                <i class="bi bi-person-walking"></i>
+                                                <div class="rt-route-info">
+                                                    <strong>5 minutes</strong>
+                                                    <span>Demetrius St / Hermia St</span>
+                                                </div>
+                                                <small>9:19 AM</small>
+                                            </div>
+                                            <div class="rt-route-item">
+                                                <i class="bi bi-circle-fill dot"></i>
+                                                <div class="rt-route-info">
+                                                    <span>Demetrius St / Helena St</span>
+                                                </div>
+                                                <small>9:21 AM</small>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
 
-                <div class="card active img-right">
-                    <div class="card-text">
-                        <span class="tag" data-i18n="home_tag">Transporte público mais inteligente</span>
-                        <h1 data-i18n="home_titulo_1">Seu caminho. Sua cidade.<br data-i18n="home_titulo_2">Na palma da
-                            sua mão.</h1>
-                        <p data-i18n="home_desc">Com o Voyage, você consulta linhas e paradas, gerencia sua carteira de transporte e acompanha as informações disponíveis pelo celular.</p>
-                    </div>
-                    <div class="card-image">
-                        <img src="./front-end/img/p1.jpg" alt="Ônibus inteligente">
+                            <!-- Visual 3: Planejar Viagem -->
+                            <div class="visual-state" id="visual-plan">
+                                <div class="prop-arrow-sign"><i class="bi bi-arrow-return-right"></i></div>
+                                <div class="prop-straight-arrow"><i class="bi bi-arrow-right"></i></div>
+                                
+                                <div class="phone-mockup">
+                                    <div class="phone-notch"></div>
+                                    <div class="phone-screen screen-plan">
+                                        <div class="plan-header">
+                                            <span>ARRIVE AT</span>
+                                            <strong>9:54</strong>
+                                            <button class="rt-close"><i class="bi bi-x-lg"></i></button>
+                                        </div>
+                                        <div class="plan-map-route"></div>
+                                        <div class="plan-body">
+                                            <h3 class="plan-leave">Leave now</h3>
+                                            <div class="plan-progress">
+                                                <div class="progress-bar"></div>
+                                                <div class="progress-marker"></div>
+                                            </div>
+                                            <div class="plan-badge">
+                                                <i class="bi bi-person-walking"></i> 2 minutes 
+                                                <i class="bi bi-chevron-right"></i>
+                                            </div>
+                                            <div class="plan-times">
+                                                <div class="pt-card active"><strong>3</strong><span data-i18n="mins">minutes</span></div>
+                                                <div class="pt-card"><strong>6</strong><span data-i18n="mins">minutes</span></div>
+                                                <div class="pt-card"><strong>8</strong><span data-i18n="mins">minutes</span></div>
+                                            </div>
+                                        </div>
+                                        <div class="plan-bottom-card">
+                                            <div class="pbc-header">
+                                                <i class="bi bi-bus-front"></i> <strong>B</strong>
+                                            </div>
+                                            <div class="pbc-info">
+                                                <strong><i class="bi bi-plus-circle-fill"></i> Puck's Pharmacy</strong>
+                                                <span>Queen St / 12th St</span>
+                                            </div>
+                                            <small>9:29 AM</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card img-right">
-                    <div class="card-text">
-                        <span class="tag" data-i18n="home_tag_2">Chegada na hora certa</span>
-                        <h1 data-i18n="home_titulo_3">Informações da frota<br data-i18n="home_titulo_4">e das linhas.
-                        </h1>
-                        <p data-i18n="home_desc_2">Consulte linhas, paradas e estimativas de chegada. As posições exibidas nesta versão são simuladas e não representam GPS ao vivo.</p>
-                    </div>
-                    <div class="card-image">
-                        <img src="./front-end/img/p2.jpg" alt="Visualização ilustrativa da frota">
+                <!-- Card 2: Celular -->
+                <div class="stack-card bg-blue-2">
+                    <div class="stack-inner reverse">
+                        <div class="stack-text">
+                            <span class="stack-tag" data-i18n="card2_tag">02 • Carteira Digital</span>
+                            <h2 data-i18n="card2_title">Recarregue sem fila e sem papel</h2>
+                            <p data-i18n="card2_desc">Esqueça as notas de papel e os guichês. Saldo, histórico e recarga direto no app.</p>
+                            <ul class="stack-points">
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card2_point_1">Pague pelo celular</span></li>
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card2_point_2">Controle de saldo</span></li>
+                            </ul>
+                        </div>
+                        <div class="stack-visual">
+                            <div class="prop-bus-stop"><i class="bi bi-signpost-2-fill"></i></div>
+                            
+                            <div class="phone-mockup phone-tilt">
+                                <div class="phone-notch"></div>
+                                <div class="phone-screen screen-default">
+                                    <div class="phone-app-bar" data-i18n="wallet_title">Voyage Carteira</div>
+                                    <div class="phone-balance balance-glow">
+                                        <small data-i18n="wallet_balance">Saldo disponível</small>
+                                        <strong>R$ 42,50</strong>
+                                    </div>
+                                    <div class="phone-actions-top">
+                                        <span class="primary pulse-btn" data-i18n="wallet_btn_topup">Recarregar</span>
+                                        <span data-i18n="wallet_btn_history">Histórico</span>
+                                    </div>
+                                    
+                                    <div class="tilted-ticket">
+                                        <div class="ticket-header">
+                                            <span>VOYAGE PASS</span>
+                                            <span>#8241</span>
+                                        </div>
+                                        <div class="ticket-qr"></div>
+                                        <div class="ticket-info">
+                                            <strong>Matão ➔ Taquaritinga</strong>
+                                            <span data-i18n="wallet_ticket_valid">Válido por 2h</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="card img-right">
-                    <div class="card-text">
-                        <span class="tag" data-i18n="home_tag_3">SEM FILAS, SEM PAPEL</span>
-                        <h1 data-i18n="home_titulo_5">Recarregue seu saldo<br data-i18n="home_titulo_6">pelo celular.
-                        </h1>
-                        <p data-i18n="home_desc_3">Gerencie sua carteira de transporte digital, consulte seu histórico e experimente o fluxo demonstrativo de recarga.</p>
+                <!-- Card 3: Cidade -->
+                <div class="stack-card bg-blue-3">
+                    <div class="stack-inner">
+                        <div class="stack-visual">
+                            <div class="city-scene">
+                                <div class="city-sky">
+                                    <div class="city-cloud c1"></div>
+                                    <div class="city-cloud c2"></div>
+                                    <div class="city-sun"></div>
+                                    <div class="eta-badge bounce-anim"><span data-i18n="city_next_bus">Próximo ônibus</span><strong data-i18n="city_next_bus_time">3 min</strong></div>
+                                    <div class="city-buildings">
+                                        <div class="building b1"></div>
+                                        <div class="building b2"></div>
+                                        <div class="building b3"></div>
+                                        <div class="building b4"></div>
+                                    </div>
+                                    <div class="stop-sign" data-i18n="city_stop_sign">PONTO · CENTRO</div>
+                                    <div class="stop-pole"></div>
+                                    <div class="city-street"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="stack-text">
+                            <span class="stack-tag" data-i18n="card3_tag">03 • A sua cidade</span>
+                            <h2 data-i18n="card3_title">Feito para a sua rotina</h2>
+                            <p data-i18n="card3_desc">Voyage nasceu para aproximar tecnologia e transporte público em cidades como Matão e Taquaritinga.</p>
+                            <ul class="stack-points">
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card3_point_1">Regiões atendidas</span></li>
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card3_point_2">Informação clara</span></li>
+                            </ul>
+                        </div>
                     </div>
-                    <div class="card-image">
-                        <img src="./front-end/img/p3.jpg" alt="Recarga digital">
+                </div>
+
+                <!-- Card 4: Inclusão -->
+                <div class="stack-card bg-blue-4">
+                    <div class="stack-inner reverse">
+                        <div class="stack-text">
+                            <span class="stack-tag" data-i18n="card4_tag">04 • Inclusão</span>
+                            <h2 data-i18n="card4_title">Mobilidade para todos</h2>
+                            <p data-i18n="card4_desc">Acreditamos que a tecnologia deve incluir. Recursos de acessibilidade para autonomia de todos.</p>
+                            <ul class="stack-points">
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card4_point_1">Filtros e alto contraste</span></li>
+                                <li><i class="bi bi-check-circle-fill"></i> <span data-i18n="card4_point_2">Suporte a Libras</span></li>
+                            </ul>
+                            <a href="./front-end/pages/app.html" class="stack-cta" data-i18n="card4_btn">
+                                Conhecer o app <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                        <div class="stack-visual">
+                            <div class="a11y-scene">
+                                <div class="a11y-ring pulse-ring"></div>
+                                <div class="a11y-ring pulse-ring delay-1"></div>
+                                <div class="a11y-core"><i class="bi bi-universal-access"></i></div>
+                                <div class="a11y-chip c1 orbit"><i class="bi bi-eye"></i></div>
+                                <div class="a11y-chip c2 orbit"><i class="bi bi-hand-index"></i></div>
+                                <div class="a11y-chip c3 orbit"><i class="bi bi-soundwave"></i></div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
             </div>
+        </section>
 
-            <!-- Indicadores / Bolinhas de navegação -->
-            <div class="slider-indicators">
-                <button class="dot active" data-index="0"></button>
-                <button class="dot" data-index="1"></button>
-                <button class="dot" data-index="2"></button>
+        <!-- NOVA SEÇÃO PARCEIROS -->
+        <section class="partners-section">
+            <div class="partners-container">
+                <div class="partners-badge" data-i18n="partners_badge">Novo: Toque em IR. Obtenha um link. Compartilhe sua viagem!</div>
+                <h2 class="partners-title">
+                    <span data-i18n="partners_title_1">Orgulhoso de trabalhar em conjunto com</span> 
+                    <span data-i18n="partners_title_2">220+ parceiros de agências</span>
+                </h2>
+                <p class="partners-subtitle" data-i18n="partners_subtitle">De pequenas cidades a grandes cidades, o Voyage é o aplicativo que ajuda os passageiros a se apaixonarem por sua agência de transporte público — com melhor design, dados e recursos.</p>
+                
+                <div class="partners-grid">
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="bi bi-star-fill main-icon"></i>
+                            <i class="bi bi-app-indicator sub-icon icon-1"></i>
+                            <i class="bi bi-gear-fill sub-icon icon-2"></i>
+                            <i class="bi bi-whatsapp sub-icon icon-3"></i>
+                        </div>
+                        <h3 data-i18n="partner_1_title">Personalizado para sua cidade</h3>
+                        <p data-i18n="partner_1_desc">Adaptamos o aplicativo para atender as necessidades dos seus passageiros. Corrigimos problemas de dados hiperlocais, adicionamos sua marca, permitimos que os passageiros comprem tarifas e oferecemos suporte aos seus sistemas sob demanda e de compartilhamento de bicicletas.</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="bi bi-phone-vibrate-fill main-icon"></i>
+                            <i class="bi bi-bell-fill sub-icon icon-1"></i>
+                        </div>
+                        <h3 data-i18n="partner_2_title">Transmitimos para mais passageiros</h3>
+                        <p data-i18n="partner_2_desc">Milhares de passageiros em sua cidade dependem do Voyage para descobrir desvios, mudanças na rede e problemas de serviço. Implante a mensagem certa para as pessoas certas, com pouco esforço.</p>
+                    </div>
+
+                    <div class="partner-card">
+                        <div class="partner-icon">
+                            <i class="bi bi-bus-front-fill main-icon"></i>
+                            <i class="bi bi-check2-circle sub-icon icon-1"></i>
+                        </div>
+                        <h3 data-i18n="partner_3_title">Melhor feedback,<br>melhor serviço</h3>
+                        <p data-i18n="partner_3_desc">Medimos a satisfação em diferentes linhas, paradas, viagens e em toda a sua rede. Use nossas ferramentas de feedback do passageiro para investigar a limpeza das paradas, a segurança e as ultrapassagens quando os ônibus ficarem cheios.</p>
+                    </div>
+                </div>
             </div>
+        </section>
 
-            <!-- Setas laterais personalizadas (DENTRO do slider) -->
-            <button class="arrow arrow-left" id="prevCard" aria-label="Anterior">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="15 18 9 12 15 6"></polyline>
-                </svg>
-            </button>
-
-            <button class="arrow arrow-right" id="nextCard" aria-label="Próximo">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
-                    stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-            </button>
-
-        </main>
-
-        <!-- ===== SEÇÃO REGIÕES ===== -->
+        <!-- SEÇÃO REGIÕES -->
         <section class="regions-section">
             <div class="regions-container">
-
                 <div class="regions-text">
                     <span class="regions-tag" data-i18n="regioes_tag">Nossas rotas</span>
-<h2>
-    <span data-i18n="regioes_titulo_1">Conectando cidades.</span>
-    <br>
-    <span data-i18n="regioes_titulo_2">Transformando</span>
-    <span id="changing-city" class="highlight-city">Matão</span>.
-</h2>
-                    <p data-i18n="regioes_desc">O Voyage está presente nas principais cidades da região, levando
-                        mobilidade inteligente e tecnologia para o seu dia a dia.</p>
-
+                    <h2>
+                        <span data-i18n="regioes_titulo_1">Conectando cidades.</span><br>
+                        <span data-i18n="regioes_titulo_2">Transformando</span>
+                        <span id="changing-city" class="highlight-city">Matão</span>.
+                    </h2>
+                    <p data-i18n="regioes_desc">O Voyage está presente nas principais cidades da região, levando mobilidade inteligente e tecnologia para o seu dia a dia.</p>
                     <a href="./front-end/pages/regioes.html" class="btn-regions" data-i18n="regioes_btn">
-                        <span>Ver Regiões</span>
-                        <i class="bi bi-arrow-right"></i>
+                        <span>Ver Regiões</span><i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
-
-<div class="regions-images">
-    <!-- Imagem de Matão -->
-    <img src="./front-end/img/matao.jpg" 
-         alt="Cidade de Matão" 
-         class="city-image active" 
-         data-city="Matão"
-         data-credit="Orlando Figueiredo Neto"
-         data-credit-link="https://www.google.com/search?q=Orlando+Figueiredo+Neto">
-         
-    <!-- Imagem de Taquaritinga -->
-    <img src="./front-end/img/taquaritinga.png" 
-         alt="Cidade de Taquaritinga" 
-         class="city-image" 
-         data-city="Taquaritinga"
-         data-credit="Gustavo Del Vechio"
-         data-credit-link="https://gustavodelvechio.com.br">
-         
-    <!-- Crédito dinâmico -->
-    <p class="credit-text" id="creditText">
-        Foto: <a href="https://www.google.com/search?q=Orlando+Figueiredo+Neto" target="_blank" rel="noopener noreferrer" id="creditLink">Orlando Figueiredo Neto</a>
-    </p>
-</div>
-
+                <div class="regions-images">
+                    <img src="./front-end/img/matao.jpg" alt="Cidade de Matão" class="city-image active" data-city="Matão" data-credit="Orlando Figueiredo Neto" data-credit-link="https://www.google.com/search?q=Orlando+Figueiredo+Neto">
+                    <img src="./front-end/img/taquaritinga.png" alt="Cidade de Taquaritinga" class="city-image" data-city="Taquaritinga" data-credit="Gustavo Del Vechio" data-credit-link="https://gustavodelvechio.com.br">
+                    <p class="credit-text" id="creditText">Foto: <a href="https://www.google.com/search?q=Orlando+Figueiredo+Neto" target="_blank" rel="noopener noreferrer" id="creditLink">Orlando Figueiredo Neto</a></p>
+                </div>
             </div>
         </section>
 
-        <!-- ===== SEÇÃO VISÃO ===== -->
+        <!-- SEÇÃO VISÃO -->
         <section class="vision-section">
             <div class="vision-container">
-
-                <div class="vision-text">
+                <div class="vision-text reveal-left">
                     <h3 class="vision-tag" data-i18n="visao_tag">Nossa Visão</h3>
                     <h2 data-i18n="visao_titulo">Mobilidade inteligente<br>para todos.</h2>
-
-                    <p data-i18n="visao_desc_1">Transformar a forma como as pessoas se movimentam pela cidade,
-                        tornando o transporte público mais inteligente, acessível e conectado.</p>
-                    <p data-i18n="visao_desc_2">Queremos que cada pessoa tenha mais controle sobre sua jornada,
-                        sabendo onde está seu ônibus, quanto possui em sua carteira e
-                        podendo gerenciar suas viagens de forma simples, diretamente pelo celular.</p>
-                    <p class="vision-highlight" data-i18n="visao_desc_3">O Voyage busca aproximar tecnologia e
-                        mobilidade para construir
-                        cidades onde se deslocar seja mais fácil, rápido e tranquilo.</p>
+                    <p data-i18n="visao_desc_1">Transformar a forma como as pessoas se movimentam pela cidade, tornando o transporte público mais inteligente, acessível e conectado.</p>
+                    <p data-i18n="visao_desc_2">Queremos que cada pessoa tenha mais controle sobre sua jornada, sabendo onde está seu ônibus, quanto possui em sua carteira e podendo gerenciar suas viagens de forma simples, diretamente pelo celular.</p>
+                    <p class="vision-highlight glow-pulse" data-i18n="visao_desc_3">O Voyage busca aproximar tecnologia e mobilidade para construir cidades onde se deslocar seja mais fácil, rápido e tranquilo.</p>
                 </div>
-
-                <div class="vision-image">
+                <div class="vision-image reveal-right float-image">
                     <img src="./front-end/img/visao.jpg" alt="Visão de mobilidade inteligente Voyage">
                 </div>
-
             </div>
         </section>
 
-        <!-- ===== SEÇÃO BLOG ===== -->
+        <!-- SEÇÃO BLOG -->
         <section class="blog-section">
+            <div class="blog-glow-bg"></div>
             <div class="blog-container">
-
                 <div class="blog-content">
-                    <span class="blog-tag" data-i18n="blog_tag">Voyage News</span>
-                    <h2 data-i18n="blog_titulo">A informação move mais<br>que as estradas.</h2>
-                    <p data-i18n="blog_desc">
-                        No blog da Voyage, compartilhamos ideias, tendências e histórias
-                        sobre mobilidade urbana, tecnologia e o futuro das cidades.
-                        Porque entender o mundo ao nosso redor é o primeiro passo para
-                        transformá-lo.
-                    </p>
-                    <a href="./front-end/pages/blog.html" class="btn-blog" data-i18n="blog_btn">
-                        <span>Acessar o Blog</span>
-                        <i class="bi bi-arrow-right"></i>
+                    <span class="blog-tag reveal-up delay-1" data-i18n="blog_tag">Voyage News</span>
+                    <h2 class="reveal-up delay-2" data-i18n="blog_titulo">A informação move mais<br>que as estradas.</h2>
+                    <p class="reveal-up delay-3" data-i18n="blog_desc">No blog da Voyage, compartilhamos ideias, tendências e histórias sobre mobilidade urbana, tecnologia e o futuro das cidades. Porque entender o mundo ao nosso redor é o primeiro passo para transformá-lo.</p>
+                    <a href="./front-end/pages/blog.html" class="btn-blog reveal-up delay-4 pulse-button" data-i18n="blog_btn">
+                        <span>Acessar o Blog</span><i class="bi bi-arrow-right"></i>
                     </a>
                 </div>
-
             </div>
         </section>
 
-        <!-- ===== RODAPÉ ===== -->
+        <!-- RODAPÉ -->
         <footer class="footer">
             <div class="footer-container">
                 <div class="footer-col">
@@ -224,10 +423,8 @@
                     <ul>
                         <li><a href="./front-end/pages/sobre_nos.html#equipe" data-i18n="footer_equipe">Equipe</a></li>
                         <li><a href="./front-end/pages/sobre_nos.html" data-i18n="nav_sobre">Sobre Voyage</a></li>
-                        <li><a href="./front-end/pages/sobre_nos.html#privacidade"
-                                data-i18n="footer_privacidade">Privacidade</a></li>
-                        <li><a href="./front-end/pages/sobre_nos.html#termos" data-i18n="footer_termos">Termos de
-                                Uso</a></li>
+                        <li><a href="./front-end/pages/sobre_nos.html#privacidade" data-i18n="footer_privacidade">Privacidade</a></li>
+                        <li><a href="./front-end/pages/sobre_nos.html#termos" data-i18n="footer_termos">Termos de Uso</a></li>
                     </ul>
                 </div>
                 <div class="footer-col contact-col">
@@ -235,16 +432,12 @@
                     <a href="mailto:info.voyage.app@gmail.com" class="footer-email" data-i18n="footer_email">
                         <i class="bi bi-envelope-fill"></i> info.voyage.app@gmail.com
                     </a>
-
                     <div class="footer-social">
                         <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
                         <a href="#" aria-label="X (Twitter)"><i class="bi bi-twitter-x"></i></a>
                         <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
                         <a href="#" aria-label="GitHub"><i class="bi bi-github"></i></a>
-                    <!-- Botão de Login ADM -->
-                    <a href="./front-end/pages/login.html" class="admin-login-link" title="Área Administrativa">
-                        <i class="bi-box-arrow-in-right"></i> 
-                    </a>
+                        <a href="./front-end/pages/login.html" class="admin-login-link" title="Área Administrativa"><i class="bi-box-arrow-in-right"></i></a>
                     </div>
                 </div>
             </div>
@@ -252,98 +445,46 @@
                 <p data-i18n="footer_direitos">&copy; 2026 Voyage. Todos os direitos reservados.</p>
             </div>
         </footer>
-
     </div>
 
-    <div id="languageToast" class="language-toast"></div>
-
-    <!-- Filtros de Daltonismo (SVG) -->
+    <!-- ACESSIBILIDADE -->
     <svg width="0" height="0" style="position:absolute">
         <defs>
-            <filter id="protanopia-filter">
-                <feColorMatrix type="matrix" values="0.567 0.433 0 0 0
-                                                     0.558 0.442 0 0 0
-                                                     0 0 1 0 0
-                                                     0 0 0 1 0" />
-            </filter>
-            <filter id="deuteranopia-filter">
-                <feColorMatrix type="matrix" values="0.625 0.375 0 0 0
-                                                     0.7 0.3 0 0 0
-                                                     0 0 1 0 0
-                                                     0 0 0 1 0" />
-            </filter>
-            <filter id="tritanopia-filter">
-                <feColorMatrix type="matrix" values="1 0 0 0 0
-                                                     0 1 0 0 0
-                                                     0 0 0.567 0.433 0
-                                                     0 0 0 1 0" />
-            </filter>
-            <filter id="acromatopsia-filter">
-                <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0
-                                                     0.2126 0.7152 0.0722 0 0
-                                                     0.2126 0.7152 0.0722 0 0
-                                                     0 0 0 1 0" />
-            </filter>
+            <filter id="protanopia-filter"><feColorMatrix type="matrix" values="0.567 0.433 0 0 0 0.558 0.442 0 0 0 0 0 1 0 0 0 0 0 1 0" /></filter>
+            <filter id="deuteranopia-filter"><feColorMatrix type="matrix" values="0.625 0.375 0 0 0 0.7 0.3 0 0 0 0 0 1 0 0 0 0 0 1 0" /></filter>
+            <filter id="tritanopia-filter"><feColorMatrix type="matrix" values="1 0 0 0 0 0 1 0 0 0 0 0 0.567 0.433 0 0 0 0 1 0" /></filter>
+            <filter id="acromatopsia-filter"><feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" /></filter>
         </defs>
     </svg>
-
-    <!-- ===== MODO DE ACESSIBILIDADE ===== -->
-    <button id="accessibilityToggle" class="accessibility-toggle" aria-label="Acessibilidade">
-        <i class="bi bi-universal-access"></i>
-    </button>
-
+    <button id="accessibilityToggle" class="accessibility-toggle" aria-label="Acessibilidade"><i class="bi bi-universal-access"></i></button>
     <div id="accessibilityOverlay" class="accessibility-overlay"></div>
-
     <aside id="accessibilityMenu" class="accessibility-menu">
         <div class="accessibility-menu-header">
-            <h3>Acessibilidade</h3>
-            <button id="accessibilityClose" class="accessibility-close">
-                <i class="bi bi-x-lg"></i>
-            </button>
+            <h3 data-i18n="acessibilidade_titulo">Acessibilidade</h3>
+            <button id="accessibilityClose" class="accessibility-close"><i class="bi bi-x-lg"></i></button>
         </div>
-
-        <h4>Filtros de Daltonismo</h4>
+        <h4 data-i18n="acessibilidade_filtros">Filtros de Daltonismo</h4>
         <div class="accessibility-options">
-            <div class="accessibility-option">
-                <input type="radio" id="filtro-padrao" name="daltonismo" value="padrao" checked>
-                <label for="filtro-padrao">Modo Padrão</label>
-            </div>
-            <div class="accessibility-option">
-                <input type="radio" id="filtro-protanopia" name="daltonismo" value="protanopia">
-                <label for="filtro-protanopia">Protanopsia</label>
-            </div>
-            <div class="accessibility-option">
-                <input type="radio" id="filtro-deuteranopia" name="daltonismo" value="deuteranopia">
-                <label for="filtro-deuteranopia">Deuteranopia</label>
-            </div>
-            <div class="accessibility-option">
-                <input type="radio" id="filtro-tritanopia" name="daltonismo" value="tritanopia">
-                <label for="filtro-tritanopia">Tritanopia</label>
-            </div>
-            <div class="accessibility-option">
-                <input type="radio" id="filtro-acromatopsia" name="daltonismo" value="acromatopsia">
-                <label for="filtro-acromatopsia">Acromatopsia</label>
-            </div>
+            <div class="accessibility-option"><input type="radio" id="filtro-padrao" name="daltonismo" value="padrao" checked><label for="filtro-padrao" data-i18n="acessibilidade_padrao">Modo Padrão</label></div>
+            <div class="accessibility-option"><input type="radio" id="filtro-protanopia" name="daltonismo" value="protanopia"><label for="filtro-protanopia" data-i18n="acessibilidade_protanopia">Protanopsia</label></div>
+            <div class="accessibility-option"><input type="radio" id="filtro-deuteranopia" name="daltonismo" value="deuteranopia"><label for="filtro-deuteranopia" data-i18n="acessibilidade_deuteranopia">Deuteranopia</label></div>
+            <div class="accessibility-option"><input type="radio" id="filtro-tritanopia" name="daltonismo" value="tritanopia"><label for="filtro-tritanopia" data-i18n="acessibilidade_tritanopia">Tritanopia</label></div>
+            <div class="accessibility-option"><input type="radio" id="filtro-acromatopsia" name="daltonismo" value="acromatopsia"><label for="filtro-acromatopsia" data-i18n="acessibilidade_acromatopsia">Acromatopsia</label></div>
         </div>
     </aside>
-
     <div id="accessibilityToast" class="accessibility-toast"></div>
 
+    <!-- SCRIPTS -->
     <script src="./front-end/js/script.js"></script>
     <script src="./front-end/js/noturno.js"></script>
     <script src="./front-end/js/acessibilidade.js"></script>
     <script src="./front-end/js/idioma.js"></script>
-    <!-- Código de integração do VLibras -->
+    
     <div vw class="enabled">
         <div vw-access-button class="active"></div>
-        <div vw-plugin-wrapper>
-            <div class="vw-plugin-top-wrapper"></div>
-        </div>
+        <div vw-plugin-wrapper><div class="vw-plugin-top-wrapper"></div></div>
     </div>
     <script src="https://vlibras.gov.br/app/vlibras-plugin.js"></script>
-    <script>
-        new window.VLibras.Widget('https://vlibras.gov.br/app');
-    </script>
+    <script>new window.VLibras.Widget('https://vlibras.gov.br/app');</script>
 </body>
-
 </html>

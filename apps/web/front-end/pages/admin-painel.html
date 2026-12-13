@@ -6,22 +6,6 @@
   <title>Painel Administrativo | Voyage</title>
   <link rel="stylesheet" href="../css/admin.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-  <style>
-    .form-group { margin-bottom: 14px; }
-    .form-group label { display:block; font-size:.85rem; color:var(--admin-muted); margin-bottom:6px; }
-    .form-group input, .form-group textarea {
-      width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--admin-border);
-      background:#0f172a; color:var(--admin-text); font-family:inherit; font-size:.95rem;
-    }
-    .form-group textarea { min-height:90px; resize:vertical; }
-    .modal-actions { display:flex; gap:10px; justify-content:flex-end; margin-top:18px; }
-    .toast {
-      position:fixed; bottom:24px; right:24px; padding:12px 18px; border-radius:8px;
-      background:#1e293b; color:#e2e8f0; border:1px solid #334155; opacity:0;
-      pointer-events:none; transition:opacity .2s; z-index:2000; max-width:360px;
-    }
-    .toast.show { opacity:1; }
-  </style>
 </head>
 <body>
   <div class="admin-layout">
@@ -31,42 +15,100 @@
         <span>Voyage ADM</span>
       </div>
       <ul class="sidebar-menu">
-        <li><a href="#" class="active" data-section="dashboard"><i class="bi bi-speedometer2"></i> Dashboard</a></li>
-        <li><a href="#" data-section="noticias"><i class="bi bi-newspaper"></i> Notícias</a></li>
-        <li><a href="#" data-section="parceiros"><i class="bi bi-building"></i> Parceiros</a></li>
-        <li><a href="#" data-section="regioes"><i class="bi bi-geo-alt"></i> Regiões</a></li>
+        <li><a href="#" class="active" data-section="dashboard">
+          <i class="bi bi-speedometer2"></i>
+          <span data-i18n="admin_nav_dashboard">Dashboard</span>
+        </a></li>
+        <li><a href="#" data-section="noticias">
+          <i class="bi bi-newspaper"></i>
+          <span data-i18n="admin_nav_noticias">Notícias</span>
+        </a></li>
+        <li><a href="#" data-section="parceiros">
+          <i class="bi bi-building"></i>
+          <span data-i18n="admin_nav_parceiros">Parceiros</span>
+        </a></li>
+        <li><a href="#" data-section="regioes">
+          <i class="bi bi-geo-alt"></i>
+          <span data-i18n="admin_nav_regioes">Regiões</span>
+        </a></li>
       </ul>
       <div class="sidebar-footer">
         <div style="padding:0 12px 12px; color:var(--admin-muted); font-size:.85rem;" id="adminName">—</div>
-        <button class="btn-logout" id="btnLogout"><i class="bi bi-box-arrow-right"></i> Sair</button>
+        <button class="btn-logout" id="btnLogout">
+          <i class="bi bi-box-arrow-right"></i>
+          <span data-i18n="admin_nav_sair">Sair</span>
+        </button>
       </div>
     </aside>
 
     <main class="admin-content">
+      <!-- Topbar global -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-actions">
+          <button type="button" class="admin-icon-btn" id="adminThemeToggle"
+                  onclick="toggleAdminTheme()" aria-label="Alternar tema claro/escuro"
+                  title="Alternar tema">
+            <i class="bi bi-moon-stars-fill" id="adminThemeIcon"></i>
+          </button>
+
+          <div class="language-selector">
+            <button type="button" id="languageBtn" class="admin-icon-btn"
+                    onclick="toggleLanguageMenu()" aria-label="Idioma">
+              <i class="bi bi-globe"></i>
+              <span id="languageLabel">PT</span>
+            </button>
+            <div id="languageMenu" class="language-menu">
+              <button type="button" onclick="setLanguage('pt')">🇧🇷 Português</button>
+              <button type="button" onclick="setLanguage('en')">🇺🇸 English</button>
+              <button type="button" onclick="setLanguage('es')">🇪🇸 Español</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- DASHBOARD -->
       <section id="section-dashboard" class="section active">
         <div class="admin-header">
           <div>
-            <h1>Dashboard</h1>
-            <p>Gerencie o conteúdo público do Voyage</p>
+            <h1 data-i18n="admin_dashboard_titulo">Dashboard</h1>
+            <p data-i18n="admin_dashboard_sub">Gerencie o conteúdo público do Voyage</p>
           </div>
         </div>
         <div class="stats-grid">
-          <div class="stat-card"><h3>Notícias</h3><div class="number" id="statNoticias">0</div></div>
-          <div class="stat-card"><h3>Parceiros</h3><div class="number" id="statParceiros">0</div></div>
-          <div class="stat-card"><h3>Regiões</h3><div class="number" id="statRegioes">0</div></div>
+          <div class="stat-card">
+            <h3 data-i18n="admin_stat_noticias">Notícias</h3>
+            <div class="number" id="statNoticias">0</div>
+          </div>
+          <div class="stat-card">
+            <h3 data-i18n="admin_stat_parceiros">Parceiros</h3>
+            <div class="number" id="statParceiros">0</div>
+          </div>
+          <div class="stat-card">
+            <h3 data-i18n="admin_stat_regioes">Regiões</h3>
+            <div class="number" id="statRegioes">0</div>
+          </div>
         </div>
       </section>
 
       <!-- NOTÍCIAS -->
       <section id="section-noticias" class="section">
         <div class="section-header">
-          <h2 style="margin:0;">Notícias</h2>
-          <button class="btn-primary" id="btnAddNews"><i class="bi bi-plus-lg"></i> Nova notícia</button>
+          <h2 style="margin:0;" data-i18n="admin_nav_noticias">Notícias</h2>
+          <button class="btn-primary" id="btnAddNews">
+            <i class="bi bi-plus-lg"></i>
+            <span data-i18n="admin_btn_nova_noticia">Nova notícia</span>
+          </button>
         </div>
         <div class="table-container">
           <table>
-            <thead><tr><th>Título</th><th>Autor</th><th>Publicado</th><th>Ações</th></tr></thead>
+            <thead>
+              <tr>
+                <th data-i18n="admin_col_titulo">Título</th>
+                <th data-i18n="admin_col_autor">Autor</th>
+                <th data-i18n="admin_col_publicado">Publicado</th>
+                <th data-i18n="admin_col_acoes">Ações</th>
+              </tr>
+            </thead>
             <tbody id="tbodyNoticias"></tbody>
           </table>
         </div>
@@ -75,12 +117,22 @@
       <!-- PARCEIROS -->
       <section id="section-parceiros" class="section">
         <div class="section-header">
-          <h2 style="margin:0;">Parceiros</h2>
-          <button class="btn-primary" id="btnAddPartner"><i class="bi bi-plus-lg"></i> Novo parceiro</button>
+          <h2 style="margin:0;" data-i18n="admin_nav_parceiros">Parceiros</h2>
+          <button class="btn-primary" id="btnAddPartner">
+            <i class="bi bi-plus-lg"></i>
+            <span data-i18n="admin_btn_novo_parceiro">Novo parceiro</span>
+          </button>
         </div>
         <div class="table-container">
           <table>
-            <thead><tr><th>Nome</th><th>Descrição</th><th>Site</th><th>Ações</th></tr></thead>
+            <thead>
+              <tr>
+                <th data-i18n="admin_col_nome">Nome</th>
+                <th data-i18n="admin_col_descricao">Descrição</th>
+                <th data-i18n="admin_col_site">Site</th>
+                <th data-i18n="admin_col_acoes">Ações</th>
+              </tr>
+            </thead>
             <tbody id="tbodyParceiros"></tbody>
           </table>
         </div>
@@ -89,12 +141,21 @@
       <!-- REGIÕES -->
       <section id="section-regioes" class="section">
         <div class="section-header">
-          <h2 style="margin:0;">Regiões</h2>
-          <button class="btn-primary" id="btnAddRegion"><i class="bi bi-plus-lg"></i> Nova região</button>
+          <h2 style="margin:0;" data-i18n="admin_nav_regioes">Regiões</h2>
+          <button class="btn-primary" id="btnAddRegion">
+            <i class="bi bi-plus-lg"></i>
+            <span data-i18n="admin_btn_nova_regiao">Nova região</span>
+          </button>
         </div>
         <div class="table-container">
           <table>
-            <thead><tr><th>Nome</th><th>Descrição</th><th>Ações</th></tr></thead>
+            <thead>
+              <tr>
+                <th data-i18n="admin_col_nome">Nome</th>
+                <th data-i18n="admin_col_descricao">Descrição</th>
+                <th data-i18n="admin_col_acoes">Ações</th>
+              </tr>
+            </thead>
             <tbody id="tbodyRegioes"></tbody>
           </table>
         </div>
@@ -108,16 +169,93 @@
       <h2 id="modalTitle" style="margin:0 0 16px;">—</h2>
       <form id="modalForm"></form>
       <div class="modal-actions">
-        <button type="button" class="btn-secondary" id="modalCancel">Cancelar</button>
-        <button type="button" class="btn-primary" id="modalSave">Salvar</button>
+        <button type="button" class="btn-secondary" id="modalCancel"
+                data-i18n="admin_btn_cancelar">Cancelar</button>
+        <button type="button" class="btn-primary" id="modalSave"
+                data-i18n="admin_btn_salvar">Salvar</button>
       </div>
     </div>
   </div>
 
   <div id="toast" class="toast"></div>
 
-<script src="../js/admin.js"></script>
+  <!-- ===== ACESSIBILIDADE ===== -->
+  <button id="accessibilityToggle" class="accessibility-toggle" aria-label="Acessibilidade">
+    <i class="bi bi-universal-access"></i>
+  </button>
 
+  <div id="accessibilityOverlay" class="accessibility-overlay"></div>
 
+  <aside id="accessibilityMenu" class="accessibility-menu">
+    <div class="accessibility-menu-header">
+      <h3 data-i18n="admin_acess_titulo">Acessibilidade</h3>
+      <button id="accessibilityClose" class="accessibility-close" aria-label="Fechar">
+        <i class="bi bi-x-lg"></i>
+      </button>
+    </div>
+
+    <h4 data-i18n="admin_acess_filtros">Filtros de Daltonismo</h4>
+    <div class="accessibility-options">
+      <div class="accessibility-option">
+        <input type="radio" id="filtro-padrao" name="daltonismo" value="padrao" checked>
+        <label for="filtro-padrao" data-i18n="admin_acess_padrao">Modo Padrão</label>
+      </div>
+      <div class="accessibility-option">
+        <input type="radio" id="filtro-protanopia" name="daltonismo" value="protanopia">
+        <label for="filtro-protanopia" data-i18n="admin_acess_protanopia">Protanopsia</label>
+      </div>
+      <div class="accessibility-option">
+        <input type="radio" id="filtro-deuteranopia" name="daltonismo" value="deuteranopia">
+        <label for="filtro-deuteranopia" data-i18n="admin_acess_deuteranopia">Deuteranopia</label>
+      </div>
+      <div class="accessibility-option">
+        <input type="radio" id="filtro-tritanopia" name="daltonismo" value="tritanopia">
+        <label for="filtro-tritanopia" data-i18n="admin_acess_tritanopia">Tritanopia</label>
+      </div>
+      <div class="accessibility-option">
+        <input type="radio" id="filtro-acromatopsia" name="daltonismo" value="acromatopsia">
+        <label for="filtro-acromatopsia" data-i18n="admin_acess_acromatopsia">Acromatopsia</label>
+      </div>
+    </div>
+  </aside>
+
+  <div id="accessibilityToast" class="accessibility-toast"></div>
+
+  <!-- SVG Filters para daltonismo (mesmo padrão do site) -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <filter id="protanopia-filter">
+        <feColorMatrix type="matrix" values="0.567 0.433 0 0 0
+                                             0.558 0.442 0 0 0
+                                             0 0 1 0 0
+                                             0 0 0 1 0" />
+      </filter>
+      <filter id="deuteranopia-filter">
+        <feColorMatrix type="matrix" values="0.625 0.375 0 0 0
+                                             0.7 0.3 0 0 0
+                                             0 0 1 0 0
+                                             0 0 0 1 0" />
+      </filter>
+      <filter id="tritanopia-filter">
+        <feColorMatrix type="matrix" values="1 0 0 0 0
+                                             0 1 0 0 0
+                                             0 0 0.567 0.433 0
+                                             0 0 0 1 0" />
+      </filter>
+      <filter id="acromatopsia-filter">
+        <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0
+                                             0.2126 0.7152 0.0722 0 0
+                                             0.2126 0.7152 0.0722 0 0
+                                             0 0 0 1 0" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Ordem dos scripts importa -->
+  <script src="../js/idioma.js"></script>
+  <script src="../js/admin-idioma.js"></script>
+  <script src="../js/admin-theme.js"></script>
+  <script src="../js/acessibilidade.js"></script>
+  <script src="../js/admin.js"></script>
 </body>
 </html>
